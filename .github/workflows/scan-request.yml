@@ -30,8 +30,8 @@ jobs:
         env: { TARGET: "${{ steps.target.outputs.value }}", KIND: "${{ steps.target.outputs.kind }}", npm_config_ignore_scripts: "true" }
         run: |
           mkdir out && cd out
-          if [ "$KIND" = url ]; then npx -y saktum@0.13.0 check --out report.json "$TARGET" > report.txt 2>&1 || true;
-          else npx -y saktum@0.13.0 check --out report.json --env npm_config_ignore_scripts=true -- npx -y "$TARGET" > report.txt 2>&1 || true; fi
+          if [ "$KIND" = url ]; then npx -y saktum@0.14.0 check --out report.json "$TARGET" > report.txt 2>&1 || true;
+          else npx -y saktum@0.14.0 check --out report.json --env npm_config_ignore_scripts=true -- npx -y "$TARGET" > report.txt 2>&1 || true; fi
           tail -c 60000 report.txt > report-trimmed.txt
       - name: Record an invalid request
         if: steps.target.outputs.kind == 'invalid'

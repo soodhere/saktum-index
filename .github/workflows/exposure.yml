@@ -1,0 +1,53 @@
+# State of agent exposure: an issue titled "Exposure contribution" (made with `saktum exposure --contribute`) carries anonymous
+# totals in a json block. They are checked against a strict allowlist (counts and fixed labels only) by scripts/exposure.mjs
+# in this repository, appended to docs/exposure/contributions.jsonl, and the public page is rebuilt. The issue body is data:
+# it is passed through an environment variable into a file and never executed. Appends are serialised.
+name: exposure
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: exposure
+  cancel-in-progress: false
+jobs:
+  ingest:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Exposure contribution')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Check and record
+        id: ingest
+        if: github.event_name == 'issues'
+        env: { BODY: "${{ github.event.issue.body }}", ISSUE: "${{ github.event.issue.number }}" }
+        run: |
+          printf '%s' "$BODY" | head -c 20000 > /tmp/body.md
+          if node scripts/exposure.mjs ingest /tmp/body.md "$ISSUE" > /tmp/out.txt 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          cat /tmp/out.txt
+      - name: Rebuild the page and commit
+        if: github.event_name == 'workflow_dispatch' || steps.ingest.outputs.ok == 'true'
+        run: |
+          node scripts/exposure.mjs render
+          git config user.name "saktum-exposure-bot"
+          git config user.email "saktum-exposure-bot@users.noreply.github.com"
+          git add docs/exposure
+          git diff --cached --quiet || { git commit -m "State of agent exposure: contribution ${{ github.event.issue.number }}"; git push; }
+      - name: Reply
+        if: always() && github.event_name == 'issues'
+        env: { GH_TOKEN: "${{ github.token }}", ISSUE: "${{ github.event.issue.number }}", OK: "${{ steps.ingest.outputs.ok }}" }
+        run: |
+          if [ "$OK" = "true" ]; then
+            { echo "Thank you: your anonymous totals are in the State of agent exposure."; echo; echo "https://soodhere.github.io/saktum-index/exposure/"; } > reply.md
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+          else
+            { echo "Not recorded:"; echo; echo '```'; tail -c 1500 /tmp/out.txt 2>/dev/null; echo '```'; echo; echo "Use the link printed by \`npx saktum exposure --contribute\` and submit it unchanged."; } > reply.md
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+            gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+          fi

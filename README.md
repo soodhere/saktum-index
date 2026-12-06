@@ -4,6 +4,10 @@
 
 **The trust ledger:** [docs/ledger](docs/ledger/README.md), a public, append-only log of signed attestations for MCP servers (open an issue titled `Attest: …`, or run `saktum attest --publish`).
 
+**State of agent exposure:** [docs/exposure](https://soodhere.github.io/saktum-index/exposure/), anonymous totals (counts only) from people who ran `npx saktum exposure --contribute` and chose to submit the pre-filled issue. Checked against a strict allowlist by `scripts/exposure.mjs`; the issue body is never executed.
+
+**Open numbers:** [docs/adoption](https://soodhere.github.io/saktum-index/adoption/), public signals of Saktum's use (npm downloads, public rules files, opt-in topic, contributions, ledger), collected weekly by `scripts/adoption.mjs` from public sources, with history.
+
 **The maturity model:** [Saktum MCP Maturity Model 1.0](docs/maturity-model.md), an open specification (CC BY 4.0).
 
 **Read the report:** [State of MCP Trust, December 2026](https://soodhere.github.io/saktum-index/) ([November](https://soodhere.github.io/saktum-index/2026-11.html)) (aggregates only; no server is named).

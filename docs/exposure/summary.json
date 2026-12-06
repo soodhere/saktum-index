@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-06",
+  "contributions": 0,
+  "servers": 0,
+  "governedShare": 0,
+  "levels": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "findings": {
+    "EXP-UNGOVERNED": 0,
+    "EXP-TRIFECTA": 0,
+    "EXP-SECRETS": 0,
+    "EXP-LOOKALIKE": 0,
+    "EXP-UNPINNED": 0,
+    "EXP-HTTP": 0,
+    "EXP-BYPASS": 0,
+    "EXP-SHELL": 0,
+    "EXP-PROJECT-MCP": 0,
+    "EXP-NO-RULES": 0,
+    "EXP-SPRAWL": 0
+  },
+  "capabilities": {
+    "runs commands": 0,
+    "files": 0,
+    "private data": 0,
+    "untrusted content": 0,
+    "sends out": 0,
+    "money": 0
+  },
+  "unpinnedShare": 0,
+  "credentialsShare": 0,
+  "codingAgentRulesShare": 0
+}

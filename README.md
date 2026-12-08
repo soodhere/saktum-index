@@ -6,6 +6,8 @@
 
 **State of agent exposure:** [docs/exposure](https://soodhere.github.io/saktum-index/exposure/), anonymous totals (counts only) from people who ran `npx saktum exposure --contribute` and chose to submit the pre-filled issue. Checked against a strict allowlist by `scripts/exposure.mjs`; the issue body is never executed.
 
+**Verified agent calls (the north star):** [docs/calls](https://soodhere.github.io/saktum-index/calls/), anonymous totals from `npx saktum receipts contribute <logs>`: counts of agent actions recorded in receipts that verified on the contributor's machine. Self-reported (the page says so); checked against a strict allowlist by `scripts/calls.mjs`, never executed. Workflow: `.github/workflows/calls.yml`. The open numbers page groups every signal by loop of the flywheel.
+
 **Open numbers:** [docs/adoption](https://soodhere.github.io/saktum-index/adoption/), public signals of Saktum's use (npm downloads, public rules files, opt-in topic, contributions, ledger), collected weekly by `scripts/adoption.mjs` from public sources, with history.
 
 **The maturity model:** [Saktum MCP Maturity Model 1.0](docs/maturity-model.md), an open specification (CC BY 4.0).

@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from "node:fs";
 
 const DIR = "docs/exposure", LOG = `${DIR}/contributions.jsonl`;
-const FINDINGS = ["EXP-UNGOVERNED", "EXP-TRIFECTA", "EXP-SECRETS", "EXP-LOOKALIKE", "EXP-UNPINNED", "EXP-HTTP", "EXP-BYPASS", "EXP-SHELL", "EXP-PROJECT-MCP", "EXP-NO-RULES", "EXP-SPRAWL"];
+const FINDINGS = ["EXP-UNGOVERNED", "EXP-TRIFECTA", "EXP-SECRETS", "EXP-LOOKALIKE", "EXP-UNPINNED", "EXP-HTTP", "EXP-BYPASS", "EXP-SHELL", "EXP-PROJECT-MCP", "EXP-NO-RULES", "EXP-SPRAWL", "EXP-MIXED-TRUST", "EXP-SKILLS", "EXP-SKILL-HIDDEN"];
 const CLIENTS = ["Claude Desktop", "Claude Code", "Cursor", "VS Code", "Windsurf", "other"];
 const CAPS = ["runs commands", "files", "private data", "untrusted content", "sends out", "money"];
 const LAUNCH = ["npx", "uvx", "docker", "remote", "local", "saktum"];
@@ -14,7 +14,8 @@ const LABEL = {
   "EXP-UNGOVERNED": "Servers that can act, with nothing checking them", "EXP-TRIFECTA": "One agent can read private data, read untrusted content and send data out",
   "EXP-SECRETS": "Credentials stored in agent configuration", "EXP-LOOKALIKE": "Look-alike package names", "EXP-UNPINNED": "Servers that update themselves without review",
   "EXP-HTTP": "Remote servers without encryption", "EXP-BYPASS": "Coding agent runs every action without asking", "EXP-SHELL": "Any shell command pre-approved",
-  "EXP-PROJECT-MCP": "Project servers load without review", "EXP-NO-RULES": "Coding agents without repository rules", "EXP-SPRAWL": "More than 10 MCP servers"
+  "EXP-PROJECT-MCP": "Project servers load without review", "EXP-NO-RULES": "Coding agents without repository rules", "EXP-SPRAWL": "More than 10 MCP servers",
+  "EXP-MIXED-TRUST": "Governed and ungoverned servers side by side", "EXP-SKILLS": "Agent skills that include scripts", "EXP-SKILL-HIDDEN": "Agent skills with hidden instructions"
 };
 
 const int = (x, max = 10000) => Number.isInteger(x) && x >= 0 && x <= max;

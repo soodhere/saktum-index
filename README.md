@@ -42,6 +42,14 @@ At scale, `.github/workflows/census.yml` runs steps 1 to 4 across up to 20 paral
 | L4 | Agent-ready | Agent readiness A (annotations, descriptions, context cost) |
 | L5 | Assured | npm provenance and no install scripts |
 
+## Agent identity census (v0.24)
+
+Monthly (and on demand), `scripts/agentcards.mjs` reads the public A2A agent cards listed in `data/agent-cards.txt`
+(one https address per line) with `saktum check --agent-card` and publishes **totals only** to `docs/agent-identity/`:
+how many cards were reachable, signed, served over TLS, claimed a well-known brand from another domain, or looked like
+one. No card, company or address is named on the page. Add addresses of cards that are already public; the check only
+fetches the card (and a key set it names), never calls the agent.
+
 ## Ethics and safety
 - **Passive only:** the census never calls a server's tools and never supplies credentials. Remote servers are never probed
   beyond what an MCP client does when connecting.

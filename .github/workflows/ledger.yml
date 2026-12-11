@@ -26,18 +26,18 @@ jobs:
         env: { BODY: "${{ github.event.issue.body }}", ISSUE: "${{ github.event.issue.number }}" }
         run: |
           printf '%s' "$BODY" | head -c 40000 > /tmp/body.md
-          if npx -y saktum@0.23.0 ledger append /tmp/body.md --ledger docs/ledger/ledger.jsonl --issue "$ISSUE" > /tmp/out.txt 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          if npx -y saktum@0.24.0 ledger append /tmp/body.md --ledger docs/ledger/ledger.jsonl --issue "$ISSUE" > /tmp/out.txt 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
           cat /tmp/out.txt
       - name: Commit the new entry
         if: steps.append.outputs.ok == 'true'
         run: |
-          npx -y saktum@0.23.0 ledger verify docs/ledger/ledger.jsonl
-          npx -y saktum@0.23.0 ledger pages docs/ledger/ledger.jsonl --out docs/passports
+          npx -y saktum@0.24.0 ledger verify docs/ledger/ledger.jsonl
+          npx -y saktum@0.24.0 ledger pages docs/ledger/ledger.jsonl --out docs/passports
           git config user.name "saktum-ledger-bot"
           git config user.email "saktum-ledger-bot@users.noreply.github.com"
           git add docs/ledger/ledger.jsonl docs/passports
           git commit -m "Ledger: entry for issue #${{ github.event.issue.number }}"
-          git push
+          n=0; until git pull --rebase --quiet && git push; do git rebase --abort 2>/dev/null; n=$((n+1)); [ "$n" -ge 5 ] && exit 1; sleep $((n*3)); done
       - name: Reply
         if: always()
         env: { GH_TOKEN: "${{ github.token }}", ISSUE: "${{ github.event.issue.number }}", OK: "${{ steps.append.outputs.ok }}" }

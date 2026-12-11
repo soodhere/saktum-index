@@ -37,7 +37,7 @@ jobs:
           git config user.name "saktum-calls-bot"
           git config user.email "saktum-calls-bot@users.noreply.github.com"
           git add docs/calls
-          git diff --cached --quiet || { git commit -m "Verified agent calls: contribution ${{ github.event.issue.number }}"; git push; }
+          git diff --cached --quiet || { git commit -m "Verified agent calls: contribution ${{ github.event.issue.number }}"; n=0; until git pull --rebase --quiet && git push; do git rebase --abort 2>/dev/null; n=$((n+1)); [ "$n" -ge 5 ] && exit 1; sleep $((n*3)); done; }
       - name: Reply
         if: always() && github.event_name == 'issues'
         env: { GH_TOKEN: "${{ github.token }}", ISSUE: "${{ github.event.issue.number }}", OK: "${{ steps.ingest.outputs.ok }}" }

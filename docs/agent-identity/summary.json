@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-11",
+  "listed": 0,
+  "readable": 0,
+  "signed": 0,
+  "signatureVerified": 0,
+  "keyOnOwnDomain": 0,
+  "claimBrand": 0,
+  "claimBrandWithoutProof": 0,
+  "lookalikeName": 0,
+  "signatureInvalid": 0,
+  "noTls": 0,
+  "grades": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+  }
+}

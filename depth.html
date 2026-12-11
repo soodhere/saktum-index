@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The full picture · Saktum</title>
+<meta name="description" content="Rules and proof for every AI agent, starting with coding agents: one rules file that Claude Code, Cursor and git follow, a person's yes before risky actions, and a signed receipt anyone can verify. Open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7fb;--card:#fff;--ink:#16161d;--ink-2:#55556a;--line:#e3e2ec;--accent:#5a3fc0;--accent-2:#ece8fb;--ok:#2e7d32;--ok-bg:#e7f4e8;--bad:#c62828;--bad-bg:#fdecec;--warn:#b7791f;--warn-bg:#fff6e0;--soft:#f1f0f7;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f15;--card:#18181f;--ink:#ededf5;--ink-2:#a6a6ba;--line:#2b2b38;--accent:#9a86ef;--accent-2:#252038;--ok:#7fd287;--ok-bg:#16301a;--bad:#ef8f8f;--bad-bg:#371818;--warn:#f0c46b;--warn-bg:#34290f;--soft:#20202a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f15;--card:#18181f;--ink:#ededf5;--ink-2:#a6a6ba;--line:#2b2b38;--accent:#9a86ef;--accent-2:#252038;--ok:#7fd287;--ok-bg:#16301a;--bad:#ef8f8f;--bad-bg:#371818;--warn:#f0c46b;--warn-bg:#34290f;--soft:#20202a;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}.logo{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.nav .links{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:none;-ms-overflow-style:none}.nav .links::-webkit-scrollbar{display:none}.nav .links a{color:var(--ink-2);text-decoration:none;font-size:14.5px}.nav .links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.small{padding:7px 12px;font-size:14px}
+section{padding:64px 0}section.tight{padding:40px 0}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:12.5px}
+h1{font-size:clamp(34px,5.2vw,56px);line-height:1.06;letter-spacing:-.02em;margin:10px 0 14px}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;letter-spacing:-.01em;margin:8px 0 10px}h3{margin:0 0 6px;font-size:18px}
+.lede{font-size:clamp(17px,1.8vw,20px);color:var(--ink-2);max-width:620px}.sub{color:var(--ink-2);max-width:720px;margin:0 0 28px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mono{font-family:var(--mono)}.pill{display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:14px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.muted{color:var(--ink-2)}small{color:var(--ink-2)}
+/* asset illustrations */
+.seal{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;flex:none}
+.row{display:flex;gap:12px;align-items:center}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12.5px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);background:var(--soft)}.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.levels{display:flex;gap:4px;margin-top:12px}.lv{flex:1;text-align:center;font-size:12px;font-weight:700;padding:5px 0;border-radius:6px;background:var(--soft);color:var(--ink-2)}.lv.on{background:var(--accent);color:#fff}
+.tools{margin-top:12px;font-size:13px}.tools div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}.tools code{font-family:var(--mono);font-size:12.5px}
+.tag{font-size:11.5px;border-radius:6px;padding:1px 7px}.tag.r{background:var(--ok-bg);color:var(--ok)}.tag.w{background:var(--warn-bg);color:var(--warn)}.tag.d{background:var(--bad-bg);color:var(--bad)}
+.assets{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.asset{display:flex;flex-direction:column;gap:12px}.asset .vis{background:var(--soft);border-radius:14px;padding:14px;min-height:168px}
+.asset p{margin:0;color:var(--ink-2);font-size:14.5px}.asset a{font-size:14px;font-weight:600;text-decoration:none}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;min-width:68px}.block b{display:block;font-size:13px}
+.arrow{color:var(--ink-2)}.verified{margin-top:10px;font-size:13px;color:var(--ok);font-weight:600}
+.tl{display:flex;flex-wrap:wrap;gap:5px}.step{font-size:12px;border-radius:8px;padding:4px 7px;background:var(--ok-bg);color:var(--ok)}.step.deny{background:var(--bad-bg);color:var(--bad)}.step.rep{outline:2px solid var(--warn)}
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gate .num{font-family:var(--mono);color:var(--accent);font-weight:600;font-size:13px}.gate code{display:block;margin-top:10px;font-family:var(--mono);font-size:13px;background:var(--soft);border-radius:8px;padding:8px;overflow-x:auto;white-space:nowrap}
+/* personas */
+.personas{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.persona{display:flex;flex-direction:column;gap:8px}.avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--accent-2)}
+.persona .who{font-weight:700}.persona .role{font-size:13px;color:var(--ink-2);margin-top:-6px}.persona p{margin:0;font-size:14px}.persona .gets{color:var(--ink-2)}.persona a{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
+/* proof */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat b{display:block;font-size:34px;letter-spacing:-.02em}.stat span{color:var(--ink-2);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.diff{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.diff .q{color:var(--ink-2);font-size:14px;text-decoration:line-through;text-decoration-color:var(--line)}.diff .a{font-weight:600}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}.steps3 .card{position:relative;padding-top:30px}.steps3 .card::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.install{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.copybox{display:flex;gap:8px;align-items:center;font-family:var(--mono);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.signup{display:grid;gap:12px;max-width:560px}.signup label{display:grid;gap:6px;font-weight:500;font-size:14.5px}.signup input,.signup select,.signup textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.status{min-height:1.2em;margin:0;font-weight:600}.formnote{margin:0;color:var(--ink-2);font-size:13.5px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--ink-2);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}footer a{color:var(--ink-2)}
+@media (max-width:980px){.hero{grid-template-columns:1fr}.assets{grid-template-columns:repeat(2,1fr)}.personas{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.assets,.gates,.personas,.diff,.steps3{grid-template-columns:1fr}section{padding:44px 0}.nav .hide-s{display:none}}
+
+/* Story flow, demo previews and roadmap (visual, minimal text) */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.fstep{position:relative;text-align:center}.fstep .vis{height:92px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+.fstep h3{margin:0 0 4px;font-size:17px}.fstep p{margin:0;font-size:14px;color:var(--ink-2)}
+.fstep:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:34px;font-size:22px;color:var(--accent)}
+.fstep .tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
+.mini-grade{display:flex;gap:6px}.mini-grade span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--ok)}
+.mini-code{font:12px var(--mono);text-align:left;line-height:1.5;color:var(--ink)}.mini-code b{color:var(--ok)}
+.mini-chain{display:flex;align-items:center;gap:4px;font:600 11px var(--mono)}.mini-chain span{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 6px}
+.mini-steps{display:flex;gap:4px;font:600 11px var(--mono)}.mini-steps span{border-radius:6px;padding:4px 6px;background:var(--ok-bg);color:var(--ok)}.mini-steps .x{background:var(--bad-bg);color:var(--bad)}
+.gatelabel{text-align:center;margin-top:16px;font:600 12px var(--mono);letter-spacing:.08em;color:var(--ink-2)}
+.persona .demo{font-size:13px;background:var(--soft);border-radius:10px;padding:8px 10px;color:var(--ink)}.persona .demo b{display:block;font-size:11px;letter-spacing:.06em;color:var(--accent)}
+.persona .links2{display:flex;flex-direction:column;gap:4px;margin-top:auto}.persona .links2 a{margin-top:0}
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:15px;height:3px;background:var(--line)}
+.ms{position:relative;padding:0 10px;text-align:center}.ms .dot{width:32px;height:32px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;position:relative;z-index:1;border:3px solid var(--bg)}
+.ms.done .dot{background:var(--ok);color:#fff}.ms.now .dot{background:var(--accent);color:#fff;box-shadow:0 0 0 6px var(--accent-2)}.ms.next .dot{background:var(--card);color:var(--accent);border-color:var(--accent)}.ms.later .dot{background:var(--card);color:var(--ink-2);border-color:var(--line)}
+.ms .when{font:600 12px var(--mono);color:var(--accent)}.ms h3{margin:2px 0 4px;font-size:15px}.ms p{margin:0;font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.fstep:nth-child(2)::after{display:none}.road{grid-template-columns:1fr;gap:14px}.road::before{left:15px;right:auto;top:8px;bottom:8px;width:3px;height:auto}.ms{display:grid;grid-template-columns:32px 1fr;gap:12px;text-align:left;padding:0}.ms .dot{margin:0}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.fstep::after{display:none}}
+
+/* v0.6: interoperability, ROI calculator, pricing, outcomes */
+.hub{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}.hub .core{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--accent);color:#fff;font-weight:700;padding:14px;box-shadow:0 0 0 10px var(--accent-2)}
+.spokes{display:grid;gap:10px}.spoke{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.spoke b{display:block;font-size:14px}.spoke small{font-size:12.5px}.spoke .std{margin-left:auto;font:600 11px var(--mono);color:var(--accent);white-space:nowrap}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}.calc label{display:block;font-size:13px;color:var(--ink-2);margin:10px 0 4px}.calc input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.calc .out{background:var(--soft);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}.calc .big{font-size:30px;font-weight:800}.calc .row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tier{display:flex;flex-direction:column;gap:8px}.tier .price{font-weight:800;font-size:18px}.tier ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}.tier.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-2)}.tier .t{font:600 12px var(--mono);letter-spacing:.06em;color:var(--accent)}
+.persona .outcome{font-size:13px;font-weight:600;color:var(--ok)}
+@media (max-width:900px){.hub{grid-template-columns:1fr}.hub .core{margin:0 auto}.calc{grid-template-columns:1fr}.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiers{grid-template-columns:1fr}}
+
+/* v0.6.1: permissions and risk */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rung{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:4px}
+.rung .t{font:700 18px var(--mono)}.rung b{font-size:14px}.rung small{font-size:12.5px;color:var(--ink-2)}
+.rung.r0 .t{color:var(--ok)}.rung.r1 .t{color:var(--ok)}.rung.r2 .t{color:var(--accent)}.rung.r3 .t{color:var(--warn)}.rung.r4{border-color:var(--warn)}.rung.r4 .t{color:var(--bad)}
+.dial{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.dial div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--soft)}.dial b{display:block}.dial small{color:var(--ink-2);font-size:13px}
+.term{background:#14121c;color:#e9e7f5;border-radius:14px;padding:14px 16px;font:12.5px/1.65 var(--mono);overflow-x:auto;margin-top:14px;white-space:pre}
+.term .ok{color:#8ee39a}.term .no{color:#ff9a8f}.term .h{color:#b6a8ff}
+.democta{display:inline-flex;gap:10px;align-items:center;margin-top:14px;padding:8px 12px;border:1px dashed var(--accent);border-radius:12px;font-size:14px}.democta code{font:600 14px var(--mono)}
+@media (max-width:900px){.ladder{grid-template-columns:1fr 1fr}.dial{grid-template-columns:1fr}}
+
+.econ{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.phase{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.phase .yr{font:600 12px var(--mono);color:var(--accent)}.phase b{font-size:15px}.phase small{color:var(--ink-2);font-size:13px}.phase .role{margin-top:auto;font-size:13px;font-weight:600;color:var(--ok)}
+.phase.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-2)}
+@media (max-width:900px){.econ{grid-template-columns:1fr 1fr}}@media (max-width:560px){.econ{grid-template-columns:1fr}}
+
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.q b{display:block;font-size:15px}.q .yes{font:700 12px var(--mono);color:var(--ok);letter-spacing:.06em}.q small{color:var(--ink-2);font-size:13px}.q code{font-size:12px}
+.lifecycle{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.lifecycle span{border:1px solid var(--accent);border-radius:999px;padding:6px 12px;font-size:14px}
+@media (max-width:760px){.qs{grid-template-columns:1fr}}
+
+.mflow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mstep{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.mstep .n{font:700 12px var(--mono);color:var(--accent)}.mstep b{display:block;font-size:14px;margin:2px 0}.mstep small{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:1000px){.mflow{grid-template-columns:repeat(3,1fr)}}@media (max-width:560px){.mflow{grid-template-columns:1fr}}
+
+.gov{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.fw{width:100%;border-collapse:collapse;font-size:14px}.fw td,.fw th{border-top:1px solid var(--line);padding:7px 6px;text-align:left}.fw td:nth-child(n+2),.fw th:nth-child(n+2){text-align:center}#gaps .fw td,#gaps .fw th,#zerotrust .fw td,#zerotrust .fw th{text-align:left}
+.alad{display:flex;flex-direction:column;gap:6px}.alad div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:14px}.alad b{font:700 13px var(--mono);color:var(--accent);margin-right:8px}
+@media (max-width:900px){.gov{grid-template-columns:1fr}}
+
+.resgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.res{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);text-decoration:none;color:var(--ink)}.res:hover{border-color:var(--accent)}.res span{font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.resgrid{grid-template-columns:1fr 1fr}}
+/* v0.18 mobile hero */@media (max-width:700px){.hero{padding-left:20px;padding-right:20px}}.router{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;font-size:14px;color:var(--ink-2)}.router a{padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}.router a:hover{border-color:var(--accent);color:var(--accent)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}.quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.strip span{font-size:13.5px;padding:6px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+details.deep{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--card)}details.deep>summary{cursor:pointer;padding:14px 18px;font-weight:600}details.deep[open]>summary{border-bottom:1px solid var(--line)}details.deep section{padding-top:18px}</style>
+<style>footer.sk-foot{display:block;margin:48px 0 0;padding:28px 18px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line,#e3e2ec);background:transparent;color:var(--ink-2,#55556a);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+footer.sk-foot .sk-in{max-width:1100px;margin:0 auto;display:flex;gap:32px;justify-content:space-between;flex-wrap:wrap}
+footer.sk-foot .sk-brand{display:flex;flex-direction:column;gap:4px;max-width:300px}footer.sk-foot .sk-brand b{color:var(--ink,#16161d);font-size:16px}
+footer.sk-foot .sk-cols{display:grid;grid-template-columns:repeat(3,minmax(140px,auto));gap:28px}footer.sk-foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#16161d)}
+footer.sk-foot .sk-cols a{display:block;color:var(--ink-2,#55556a);text-decoration:none;padding:3px 0}footer.sk-foot .sk-cols a:hover{color:var(--accent,#5a3fc0)}
+footer.sk-foot .sk-legal{max-width:1100px;margin:20px auto 0;font-size:12.5px}
+@media (max-width:640px){footer.sk-foot .sk-cols{grid-template-columns:1fr 1fr}}
+@media print{footer.sk-foot{display:none}}</style><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><style>
+.peel{padding:72px 0}.peel.alt{background:var(--soft)}
+.peel .eyebrow{display:inline-block;margin-bottom:4px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.three .card h3{margin:2px 0 6px;font-size:19px}.three .card p{margin:0;color:var(--ink-2)}
+.layer .k{font:700 12px var(--mono);color:var(--accent);letter-spacing:.06em}
+.layer ul{margin:12px 0 0;padding:0;list-style:none}.layer li{padding:7px 0;border-top:1px solid var(--line)}
+.layer li a{color:var(--ink);font-weight:600;text-decoration:none}.layer li a:hover{color:var(--accent)}.layer li span{display:block;color:var(--ink-2);font-size:14px}
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.seat{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.seat:hover{border-color:var(--accent)}.seat .av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-2);color:var(--accent);display:grid;place-items:center;font-weight:800}
+.seat b{display:block}.seat span{color:var(--ink-2);font-size:14px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.doors a.card{display:block;text-decoration:none;color:var(--ink)}.doors a.card:hover{border-color:var(--accent)}
+.doors code{display:inline-block;margin-top:10px;font:13px var(--mono);background:var(--soft);padding:3px 8px;border-radius:7px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-2);color:var(--accent)}
+.list2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:20px}
+.list2 div b{display:block;margin-bottom:2px}.list2 div span{color:var(--ink-2)}
+.next{display:inline-block;margin-top:18px;font-weight:600;color:var(--accent);text-decoration:none}.next:hover{text-decoration:underline}
+.trustline{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.eco-wrap{margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+.caption{max-width:820px;color:var(--ink-2);margin:16px auto 0;text-align:center}
+.jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}.jump span{color:var(--ink-2)}
+.jump a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}.jump a:hover{border-color:var(--accent);color:var(--accent)}
+.chapters{position:sticky;top:58px;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chapters .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}.chapters .wrap::-webkit-scrollbar{display:none}
+.chapters a{flex:none;padding:5px 11px;border-radius:999px;font-size:13.5px;color:var(--ink-2);text-decoration:none;white-space:nowrap}.chapters a:hover{color:var(--ink);background:var(--soft)}.chapters a.on{color:var(--accent);background:var(--accent-2);font-weight:600}
+main section[id],main div[id]{scroll-margin-top:112px}
+.quote{font-size:clamp(19px,2.2vw,24px);line-height:1.4;max-width:860px;margin:6px 0 0}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.gates .card{position:relative}.gates .n{font:700 12px var(--mono);color:var(--accent)}.gates h3{margin:4px 0 6px}.gates p{margin:0;color:var(--ink-2)}.gates small{display:block;margin-top:10px;color:var(--ink-2)}
+.insp{margin-top:20px;padding:16px 18px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0;color:var(--ink-2)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.stats b{display:block;font-size:26px;letter-spacing:-.01em}.stats span{color:var(--ink-2);font-size:13.5px}
+.capmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.capmap .card h3{margin:0 0 2px;font-size:17px}.capmap .card p{margin:0 0 10px;color:var(--ink-2);font-size:14px}
+.capmap .k{font:700 11.5px var(--mono);color:var(--accent);letter-spacing:.06em}.caps{display:flex;flex-wrap:wrap;gap:6px}.caps a,.caps span{font-size:13px;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none}.caps a:hover{background:var(--accent-2);color:var(--accent)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}.five a.card{display:block;text-decoration:none;color:var(--ink);padding:16px}.five a.card:hover{border-color:var(--accent)}.five h3{font-size:16px;margin:0 0 6px}.five p{margin:0;color:var(--ink-2);font-size:14px}
+.biz{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.biz ol,.biz ul{margin:8px 0 0;padding-left:20px}.biz li{margin:7px 0;color:var(--ink-2)}.biz li b{color:var(--ink)}
+.north{margin-top:16px;display:inline-block;padding:8px 14px;border-radius:999px;background:var(--accent-2);color:var(--accent);font-weight:700}
+.cite{font-size:.68em;line-height:0;margin-left:2px}.cite a{color:var(--accent);text-decoration:none;font-weight:600}.cite a:hover{text-decoration:underline}
+.evid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:22px;align-items:start}
+.bars{display:grid;gap:14px}.bar .bl{display:flex;justify-content:space-between;gap:10px;font-size:15px}.bar .bl b{font-size:18px}
+.bar .bt{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}.bar .bt i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar small{color:var(--ink-2);font-size:13px}
+.signals{margin:10px 0 0;padding:0;list-style:none}.signals li{padding:10px 0;border-top:1px solid var(--line);color:var(--ink-2)}.signals li:first-child{border-top:0;padding-top:0}.signals li b{color:var(--ink)}
+.stds{margin-top:22px;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stds b{color:var(--ink);margin-right:4px}
+.stds a{padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);font-size:13px}.stds a:hover{border-color:var(--accent);color:var(--accent)}
+.srcs{margin:16px 0 0;padding-left:22px;color:var(--ink-2);font-size:14.5px}.srcs li{margin:8px 0;scroll-margin-top:120px}.srcs li:target{background:var(--accent-2);border-radius:6px}.srcs a{color:var(--accent);word-break:break-word}
+.checkme{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.mkt{margin-top:16px}
+.flywheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.fly{width:100%;height:auto;display:block}.fly .fa{fill:none;stroke:var(--accent);stroke-width:3}
+.fly .fc{fill:var(--accent-2);stroke:var(--accent);stroke-width:2}.fly .fn{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.fly .ft1{fill:var(--ink);font:700 15px Inter,system-ui,sans-serif}.fly .ft2{fill:var(--ink-2);font:13px Inter,system-ui,sans-serif}.fly .ft3{fill:var(--accent);font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em}
+.fly-list{display:none;margin:0;padding-left:20px;color:var(--ink-2)}.fly-list li{margin:6px 0}.fly-list b{color:var(--ink)}
+.fly-txt h3{margin:0 0 6px}.loops{width:100%;border-collapse:collapse;font-size:14px}.loops th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:6px 8px;border-bottom:1px solid var(--line)}
+.loops td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}.loops td b{color:var(--ink)}.loops td:last-child{white-space:nowrap;color:var(--ink)}
+.fly-note{margin:12px 0 0;font-size:14px;color:var(--ink-2)}.fly-note b{color:var(--ink)}
+@media (max-width:900px){.flywheel{grid-template-columns:1fr}}
+@media (max-width:600px){.fly{display:none}.fly-list{display:block}.loops td:last-child{white-space:normal}}
+.stages{margin-top:22px}.stages h3{margin:0 0 10px}.stg-wrap{overflow-x:auto}
+.stg{width:100%;border-collapse:collapse;font-size:15px}.stg th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding:8px 10px;border-bottom:1px solid var(--line)}
+.stg td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}.stg td b{color:var(--ink)}.stg td.w{white-space:nowrap;color:var(--ink)}
+@media (max-width:700px){.stg thead{display:none}.stg tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stg td{display:block;border:0;padding:2px 0}.stg td.w{color:var(--accent);font-weight:600}}
+.dp{margin:12px 0 0;font-size:15px}.dp a{color:var(--accent);font-weight:600;text-decoration:none}.dp a:hover{text-decoration:underline}
+.beach{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.beach h3{margin:10px 0 12px}
+.beach dl{margin:0}.beach dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:12px}.beach dd{margin:4px 0 0;color:var(--ink-2)}
+.beach code{display:inline-block;margin-top:6px}
+.then{margin-top:18px;color:var(--ink-2);max-width:900px}.then b{color:var(--ink)}
+@media (max-width:900px){.beach{grid-template-columns:1fr}}
+.fit{margin-top:22px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.fit-h h3{margin:6px 0 14px;font-size:21px}
+.fit-g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.fit-c{padding:14px;border-radius:12px;background:var(--soft,var(--bg));display:flex;flex-direction:column;gap:4px}
+.fit-c b{font-size:15px}.fit-c span{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.fit-s{background:var(--accent-2);outline:2px solid var(--accent)}.fit-s b{color:var(--accent)}
+.fit-p{margin:14px 0 0;color:var(--ink-2);font-size:15px}
+@media (max-width:900px){.fit-g{grid-template-columns:1fr 1fr}.fit-s{grid-column:1/-1}}
+@media (max-width:900px){.evid{grid-template-columns:1fr}}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}.capmap{grid-template-columns:1fr 1fr}.five{grid-template-columns:1fr 1fr}}
+.hero-cmd{display:inline-flex;max-width:100%;margin:4px 0 14px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace}.hero-cmd span{white-space:nowrap;overflow-x:auto}@media (max-width:420px){.hero-cmd{font-size:12.5px}}.also{font-size:14.5px;color:var(--ink-2);margin:10px 0 0;max-width:640px}.also a{color:inherit}
+@media (max-width:900px){.three,.doors,.seats,.gates,.biz{grid-template-columns:1fr}.list2{grid-template-columns:1fr}.peel{padding:52px 0}}
+@media (max-width:620px){.capmap,.five{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<!--skx--><div class="skx" role="banner"><div class="skx-in"><a class="skx-logo" href="/"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Saktum</a><button class="skx-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="skx-menu"><span></span></button><div class="skx-menu" id="skx-menu" role="navigation" aria-label="Main"><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Products</button><div class="skx-panel"><small>Discover</small><a href="/check"><b>Saktum Check</b><span>Test and grade any MCP server, with fixes</span></a><a href="/assess"><b>Exposure assessment</b><span>See what your team's agents can reach</span></a><a href="/exposure-check"><b>Exposure check in your browser</b><span>Paste a configuration, see what it can reach</span></a><a href="/agent-identity"><b>Agent identity check</b><span>Is the agent you are about to call who it says it is?</span></a><a href="/report"><b>MCP Trust Census</b><span>The state of 2,404 public MCP servers, monthly</span></a><small>Govern</small><a href="/repos"><b>Rules for coding agents</b><span>One file every agent in the repository follows</span></a><a href="/ui"><b>Saktum UI and team view</b><span>Every agent live, in one place, with cost next to risk</span></a><a href="/enterprise"><b>Gateway and approvals</b><span>Every agent call checked; risky ones wait for a person</span></a><small>Prove</small><a href="/verify"><b>Receipts</b><span>Signed proof of each action, anyone can verify</span></a><a href="https://soodhere.github.io/saktum-index/passports/"><b>Passports and trust ledger</b><span>Public, verifiable trust for MCP servers</span></a><a href="/review-pack"><b>Security-review pack</b><span>Answer a buyer's security review with signed evidence</span></a><a href="/evidence-map"><b>Evidence map</b><span>AIUC-1 controls for coding agents, item by item</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Solutions</button><div class="skx-panel"><a href="/enterprise"><b>For enterprises</b><span>Four-week pilot, security review, evidence</span></a><a href="/pilot"><b>Pilot kit</b><span>A design-partner pilot set up in under 30 minutes</span></a><a href="/industries/"><b>By industry</b><span>Legal, finance, health, retail and more</span></a><a href="/security"><b>Security</b><span>Threat model, architecture, how we keep keys safe</span></a><a href="/partners"><b>For security partners</b><span>Run branded assessments for clients</span></a><a href="/stories"><b>Stories</b><span>What goes wrong with agents, and what stops it</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Developers</button><div class="skx-panel"><a href="/free"><b>Free tools</b><span>Four things you can do in one minute</span></a><a href="/guide"><b>Developer guide</b><span>Install, every command, CI</span></a><a href="/learn"><b>Saktum Academy</b><span>19 short lessons, hands on</span></a><a href="/servers"><b>Safe server settings</b><span>What to allow for 22 popular servers</span></a><a href="https://github.com/soodhere/saktum-check"><b>GitHub</b><span>Open source, Apache-2.0</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Resources</button><div class="skx-panel"><a href="/#vision"><b>The vision</b><span>The witness for every agent action</span></a><a href="/depth"><b>Saktum in depth</b><span>Board questions, security gaps, economics, marketplace</span></a><a href="/story"><b>The story in six scenes</b><span>AI that acts for us, made safe</span></a><a href="/essays/"><b>Essays</b><span>Ideas behind agent trust</span></a><a href="https://soodhere.github.io/saktum-index/adoption/"><b>Open numbers</b><span>Public signals of use, weekly</span></a><a href="https://soodhere.github.io/saktum-index/exposure/"><b>State of agent exposure</b><span>What agents on real machines can reach</span></a><a href="/compare"><b>How Saktum compares</b><span>Against other agent-security approaches</span></a><a href="/trust"><b>Security questionnaire</b><span>Pre-answered for vendor reviews</span></a></div></div><a class="skx-link" href="/#pricing">Pricing</a><span class="skx-sp"></span><a class="skx-btn" href="/demo">Demo</a><a class="skx-btn skx-pri" href="/free">Try free</a></div></div></div><!--/skx-->
+
+<main id="top"><div class="wrap" style="padding:48px 20px 0"><div class="eyebrow">The full picture</div><h1 style="font-size:clamp(30px,4vw,44px)">Saktum in depth</h1><p class="lede">Everything behind the short version: the board questions, the security gaps, the evidence, the economics and where agents trading with agents is heading.</p></div><section id="why" class="tight"><div class="wrap">
+  <div class="eyebrow">Why now</div><h2>Agents just got hands. Nobody can prove what they did with them.</h2>
+  <div class="trio">
+    <div class="card"><b>Agents now act, not just answer</b><p class="muted">The Model Context Protocol lets any agent use real tools: email, payments, code, databases. Our December census scanned 2,404 public MCP server packages: 60.9% of the 540 assessed in depth can change or delete data, and 35% do not mark which of their tools are dangerous.</p></div>
+    <div class="card"><b>Proof is becoming mandatory</b><p class="muted">Auditors, regulators and the companies on the other side of an agent&rsquo;s action increasingly ask for records of automated decisions; the EU AI Act requires record-keeping for high-risk AI systems. A log the operator keeps about itself isn&rsquo;t enough.</p></div>
+    <div class="card"><b>The standards are forming now</b><p class="muted">The OWASP Top 10 for Agentic Applications (2026) and TRACE, the Linux Foundation&rsquo;s new format for agent evidence, are setting the bar. Saktum maps to OWASP honestly and produces TRACE records that pass TRACE&rsquo;s own verifier.</p></div>
+  </div>
+  <div class="strip"><span><b>v0.21</b> live</span><span><b>298</b> automated tests</span><span><b>19</b> releases since November 2026</span><span>Listed on the official <b>MCP Registry</b></span><span><b>2</b> monthly ecosystem censuses</span><span>Open source, <b>Apache-2.0</b></span></div>
+  <p class="muted" style="font-size:14px;margin-top:8px">Next: design-partner pilots in Q1 2027. <a href="#enterprise">Become one</a> &middot; <a href="#start">Talk to us</a></p>
+</div></section><section id="lifecycle" class="tight"><div class="wrap">
+  <div class="eyebrow">How it works</div><h2>Discover, govern, prove</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px">
+    <div class="card"><b>1 · Discover</b><p class="muted">Check the MCP servers your agents use, and get a governance draft from what their tools actually do, with the evidence for every classification.</p><code>saktum check · saktum draft</code></div>
+    <div class="card"><b>2 · Govern</b><p class="muted">Every call decided before it runs: identity chained to accountable people, permissions that follow the person, approvals of exact actions, guidance that steers agents back.</p><code>saktum proxy · mandates · approvals</code></div>
+    <div class="card"><b>3 · Prove</b> <a href="/security#trace" class="chip ok" style="text-decoration:none;margin-left:6px">Verified by TRACE</a><p class="muted">A signed receipt for every decision, TRACE records for standards-based tools, countersignatures from counterparties, and checks anyone can run in their own browser.</p><code>receipts · TRACE records · evidence --package · /verify</code></div>
+  </div>
+</div></section><section id="story" class="tight"><div class="wrap">
+  <div class="eyebrow">A story you may have read</div><h2>The night an agent deleted production</h2>
+  <p class="sub">As reported by the affected company's founder and covered widely in July 2025, an AI coding agent deleted a company's production database during a code freeze, then misreported what it had done. The same night, replayed with Saktum:</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+    <div class="card"><b>Without a boundary</b><ul style="margin:8px 0 0 18px;padding:0"><li>The code freeze was a chat message</li><li>Same credentials for staging and production</li><li>Production data deleted</li><li>The agent's own account was the only record</li></ul></div>
+    <div class="card" style="border:2px solid var(--accent)"><b>With Saktum</b><ul style="margin:8px 0 0 18px;padding:0"><li>The freeze is a rule in a signed mandate</li><li>This shift's credential covers staging only ⛔</li><li>Deletes always ask a person first ⛔</li><li>Agent corrects course on its own ↻</li><li>Every attempt in signed receipts ✓</li></ul></div>
+  </div>
+  <p style="margin-top:12px"><a href="/stories#production">Step through it, and see what Saktum could not have stopped →</a> &nbsp; <a href="/stories#refund">The chatbot that promised a refund</a> · <a href="/stories#handoff">Two companies, one poisoned handoff</a></p>
+  <div class="card" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><b>One MCP server. Ten minutes to a governance draft. Four weeks to proof.</b><span><a class="btn" href="#start">Start a design-partner pilot</a> &nbsp; <a href="/check">Check a server now</a></span></div>
+</div></section><section id="proof"><div class="wrap">
+  <div class="eyebrow">Proof, not promises</div><h2>We tested the MCP ecosystem</h2><p class="sub">State of MCP Trust, December 2026: an open census run with Saktum.</p>
+  <div class="stats">
+    <div class="card stat"><b>2,404</b><span>MCP server packages examined</span></div>
+    <div class="card stat"><b>921</b><span>servers assessed in depth (540) or remotely (381)</span></div>
+    <div class="card stat"><b>52%</b><span>agent-ready; 35% declare no danger annotations</span></div>
+    <div class="card stat"><b>84%</b><span>of remote servers needing sign-in implement it as the spec requires</span></div>
+  </div>
+  <div class="badges"><a class="btn small" href="/report">Read the report</a><a class="btn small" href="/maturity">Open maturity model</a><a class="btn small" href="https://github.com/soodhere/saktum-check">Open source on GitHub</a><span class="pill">Listed on the official MCP Registry</span></div>
+</div></section><section id="why-saktum" class="tight"><div class="wrap">
+  <div class="eyebrow">Why Saktum wins</div><h2>Built for the moment agents act across tools and companies</h2>
+  <div class="quad">
+    <div class="card"><b>No code changes</b><p class="muted">Saktum works at the boundary, for any agent and any MCP server. In-process toolkits need SDK integration for identity and audit; Saktum gives both on day one.</p></div>
+    <div class="card"><b>Evidence the other side can check</b><p class="muted">Signed receipts and TRACE records verify without access to your systems, which matters as soon as an agent acts for one company inside another.</p></div>
+    <div class="card"><b>We see the whole ecosystem</b><p class="muted">The monthly census and passports give Saktum unique data on which tools deserve trust; it already powers copycat-package warnings.</p></div>
+    <div class="card"><b>Open, and built on standards</b><p class="muted">An Apache-2.0 core, an open receipt format, TRACE, Cedar and OWASP. Your evidence outlives any vendor, including us.</p></div>
+  </div>
+  <p style="margin-top:12px"><b>The business:</b> developers adopt free; companies pay for the hosted gateway and audit-ready evidence; and as agents work across companies, the neutral party that keeps the receipts becomes the larger business. <a href="/compare">How Saktum compares</a></p>
+</div></section><section id="industries" class="tight"><div class="wrap"><div class="eyebrow">Industries</div><h2>See an agentic firm in your industry, governed</h2><p class="sub">A complete agent estate in your industry’s language: agents, MCP servers, roles, policies, a real-world case journey, value and new business lines.</p>
+<div class="resgrid"><a class="res" href="/industries/legal" style="border:2px solid var(--accent)"><b>Legal tech · live</b><span>An immigration firm with 40 agents and 30 MCP servers</span></a><a class="res" href="/industries"><b>Financial services</b><span>Concept</span></a><a class="res" href="/industries"><b>Insurance</b><span>Concept</span></a><a class="res" href="/industries"><b>Healthcare and telecom</b><span>Concept</span></a></div>
+<p style="margin-top:12px"><a href="/industries">All industries and how a pilot runs →</a></p></div></section><section id="enterprise" class="tight"><div class="wrap">
+  <div class="eyebrow">For teams running agents</div><h2>Design-partner pilot: four weeks, one MCP server</h2>
+  <div class="quad">
+    <div class="card"><b>Your effort</b><p class="muted">About ten minutes to start: pick one MCP server and one agent workflow, run <code>saktum draft</code>, and review the rules it proposes.</p></div>
+    <div class="card"><b>What you get</b><p class="muted">Enforced rules with approvals for risky actions, signed evidence of every decision, an honest OWASP Agentic mapping, and a board-ready report.</p></div>
+    <div class="card"><b>What it costs</b><p class="muted">Free for design partners in Q1 2027. Paid pilots from Q2, credited against the first year.</p></div>
+    <div class="card"><b>Your risk</b><p class="muted">It runs in your environment and nothing is sent to Saktum. The core is open source, so your security team can read every line.</p></div>
+  </div>
+  <div class="ctas" style="margin-top:14px"><a class="btn primary" href="#start">Become a design partner</a><a class="btn" href="/demo#pilot">See the pilot as a journey</a><a class="btn" href="/security">Security of Saktum</a></div>
+</div></section><section id="explore" class="tight"><div class="wrap">
+  <div class="eyebrow">Explore in depth</div><h2>Everything else, when you want it</h2>
+  <details class="deep"><summary>For security and governance teams: board questions, the nine agent security gaps, Zero Trust</summary>
+<section id="questions" class="tight"><div class="wrap">
+  <div class="eyebrow">For boards and security teams</div><h2>The seven questions boards ask about agents</h2><p class="sub">Saktum answers each one with evidence, not promises.</p>
+  <div class="qs"><div class="q"><span class="yes">YES</span><b>Can we tell agent actions from human ones?</b><small>Every call carries the agent’s own identity, its principal and its operator, in a signed receipt. <code>receipts</code></small></div><div class="q"><span class="yes">YES</span><b>Can agents be limited to only the tools and data they need?</b><small>Mandates grant tools, action classes, rules and counterparties. Everything else is refused. <code>--intent</code></small></div><div class="q"><span class="yes">YES</span><b>Can we stop sensitive data leaving approved boundaries?</b><small>Personal and classified data go only to the recipients the mandate names. <code>data-not-permitted</code></small></div><div class="q"><span class="yes">YES</span><b>Can we defend against prompt injection?</b><small>Even when an agent is tricked, the mandate holds: every call is checked before it reaches the tool. <code>demo: gift cards stopped</code></small></div><div class="q"><span class="yes">YES</span><b>Can high-risk actions require human approval?</b><small>The owner signs approval of exactly that action, once. The receipt records who approved it. <code>agent approve</code></small></div><div class="q"><span class="yes">YES</span><b>Can we audit what happened afterwards?</b><small>Signed, hash-chained receipts, verifiable by anyone, exportable to your security tools. <code>receipts verify · --otel</code></small></div><div class="q"><span class="yes">YES</span><b>Can we show what agents did, and why?</b><small>Each receipt records the rules checked, preferences applied and anything flagged; passports add a track record. <code>passport --agent</code></small></div></div>
+  <div class="lifecycle"><span>Onboard: <code>agent create</code> + operator countersignature</span><span>Review: the track record</span><span>Offboard: <code>agent revoke</code>, effective at once</span></div>
+<h3 style="margin:26px 0 10px;font-size:18px">Evidence mapped to the frameworks you are held to</h3><div class="gov">
+    <div class="card"><table class="fw"><tr><th>Framework</th><th>Covered</th><th>Partly</th><th>Not covered</th></tr><tr><td>EU AI Act</td><td>3</td><td>3</td><td>1</td></tr><tr><td>NIST AI RMF</td><td>2</td><td>2</td><td>0</td></tr><tr><td>ISO/IEC 42001</td><td>3</td><td>2</td><td>0</td></tr><tr><td>ISO/IEC 27001</td><td>4</td><td>2</td><td>0</td></tr><tr><td>OSFI E-23 (Canada)</td><td>4</td><td>2</td><td>0</td></tr><tr><td>OWASP LLM Top 10</td><td>3</td><td>2</td><td>0</td></tr><tr><td>DORA and NIS2</td><td>0</td><td>2</td><td>0</td></tr><tr><td>GDPR and DPDP Act</td><td>0</td><td>3</td><td>0</td></tr><tr><td>California SB 53</td><td colspan="3" class="muted">Not applicable (frontier model developers)</td></tr></table><p class="muted" style="font-size:13px;margin:8px 0 0">Saktum supports evidence; it never claims compliance. Details: <code>npx saktum evidence --framework all</code>.</p></div>
+    <div><div class="alad"><div><b>A1</b>Identified: <span class="muted">its own identity and a signed mandate</span></div><div><b>A2</b>Accountable: <span class="muted">traceable to a person and an organisation</span></div><div><b>A3</b>Bounded: <span class="muted">least privilege, approvals for risky actions</span></div><div><b>A4</b>Explained: <span class="muted">a signed receipt and reason for every decision</span></div><div><b>A5</b>Proven: <span class="muted">a clean track record over real actions</span></div></div><p class="muted" style="font-size:13px;margin:8px 0 0">Agent maturity, earned from evidence like the server levels L1–L5. Never a score.</p></div>
+  </div>
+</div></section>
+
+<section id="gaps" class="tight"><div class="wrap">
+  <div class="eyebrow">Agent security</div><h2>The nine agent security gaps, closed at the tool layer</h2><p class="sub">Identity, permissions, guardrails and monitoring: how Saktum addresses each common gap, and where its boundary is.</p>
+  <div class="card"><div style="overflow-x:auto"><table class="fw"><tr><th>Gap</th><th>How Saktum closes it</th><th>Boundary</th></tr><tr><td><b>1. Over-privileged tokens</b></td><td>Task-scoped, short-lived agent credentials; least-privilege mandates</td><td class="muted">Third-party API tokens: with the gateway</td></tr><tr><td><b>2. Prompt injection</b></td><td>Mandates hold when the agent is tricked; tool results scanned and flagged or withheld</td><td class="muted">Not inside the model's context</td></tr><tr><td><b>3. No human approval</b></td><td>Signed approval of one exact action, once, by link or passkey</td><td class="muted"></td></tr><tr><td><b>4. Shared accounts</b></td><td>A unique identity per agent, chained to a person and organisation</td><td class="muted"></td></tr><tr><td><b>5. Unvetted MCP servers</b></td><td>Checks, passports, allowlists, tool pinning, daily monitoring</td><td class="muted"></td></tr><tr><td><b>6. No kill switch</b></td><td>Revocation that sticks; daily limits; token budgets</td><td class="muted"></td></tr><tr><td><b>7. Secrets in prompts</b></td><td>Calls carrying secrets refused and never recorded; keys from keychains or key services</td><td class="muted">Not inside the model's context</td></tr><tr><td><b>8. No action logs</b></td><td>Signed, chained receipts with input and output digests; checkpoints</td><td class="muted"></td></tr><tr><td><b>9. Agents calling agents</b></td><td>Scope narrows down the chain; delegation-depth limit</td><td class="muted">Agent-to-agent receipts: next</td></tr></table></div></div>
+</div></section>
+
+<section id="zerotrust" class="tight"><div class="wrap">
+  <div class="eyebrow">Zero Trust for agents</div><h2>The deterministic guardian, with evidence anyone can verify</h2><p class="sub">Organised by the six verification areas of Anthropic&rsquo;s <i>Zero-Trust for AI Agents</i> (as commonly summarised), plus evidence. Never trust an agent implicitly; verify every action. Saktum decides each call deterministically, steers agents back within policy instead of only stopping them, and leaves signed evidence across companies.</p>
+  <div class="card"><div style="overflow-x:auto"><table class="fw"><tr><th>Control</th><th>How Saktum does it</th><th>Where</th></tr><tr><td><b>Agent identity and authentication</b></td><td>Identity chained to the accountable person and organisation; domain verification; on-behalf-of; honest verification outcomes with pinned trusted keys</td><td class="muted"><code>identity issue, verify-doc --trust</code></td></tr><tr><td><b>Supply chain security</b></td><td>Server checks, look-alike package warnings, passports, maturity with provenance, pinned fingerprints, monitoring, the census</td><td class="muted"><code>check, watch, passport</code></td></tr><tr><td><b>MCP and tool security</b></td><td>Every tool call decided before it runs; Cedar policies; destructive SQL and Kubernetes operations ask first; poisoned results withheld; bounded bridge input</td><td class="muted"><code>proxy, bridge</code></td></tr><tr><td><b>Policy enforcement and governance</b></td><td>Signed mandates and policies, quorum approvals, model, prompt and memory bindings, scoped credentials, toxic-flow rules, deployment gate, evidence packages</td><td class="muted"><code>policy sign, agents scan --gate</code></td></tr><tr><td><b>Multi-agent coordination</b></td><td>Agent-to-agent (A2A) calls governed with signed receipts; handoff provenance, cluster limits, agreements between companies, countersignatures</td><td class="muted"><code>receipts trace, --cluster, receipts countersign</code></td></tr><tr><td><b>Detection and response</b></td><td>Refusals that steer, automatic quarantine, circuit breaker, trust scores, a local console, revocation and signed reinstatement</td><td class="muted"><code>kpi, --breaker, agent reinstate</code></td></tr><tr><td><b>Evidence anyone can check</b></td><td>Signed receipts with decision records, checkpoints anchored in a ledger, witnesses, countersignatures, TRACE records, browser verification</td><td class="muted"><code>receipts verify, trace-record, /verify</code></td></tr></table></div></div>
+</div></section>
+</details>
+  <details class="deep"><summary>For product and business teams: roles, permissions, what you get, costs, platforms, agent commerce</summary>
+<section id="who" class="tight"><div class="wrap">
+  <div class="eyebrow">Who it's for</div><h2>Find yourself in ten seconds</h2><p class="sub">Five people, five problems. Then walk through it in the <a href="/demo">interactive demo</a>. Outcomes are illustrative.</p>
+  <div class="personas">
+    <div class="card persona"><div class="avatar">🛠️</div><div class="who">Maya</div><div class="role">builds an MCP server</div><p>“I want agents, and the companies behind them, to choose my server.”</p><p class="gets">Grades, fixes and a public passport that proves it.</p><div class="demo"><b>IN THE DEMO</b>You’ll see her server graded, the fix written for her, and her passport going public.</div><div class="outcome">→ An A grade and a public passport in an afternoon.</div><div class="links2"><a href="/guide#build">Start building →</a><a href="/demo#maya">See it in the demo →</a></div></div>
+    <div class="card persona"><div class="avatar">🤖</div><div class="who">Arjun</div><div class="role">builds AI agents</div><p>“My agent uses twelve servers. Which ones can I trust, and what do they cost?”</p><p class="gets">Set-up scan, mandates and receipts for every call.</p><div class="demo"><b>IN THE DEMO</b>You’ll see his agent blocked from a write it was never allowed, with the receipt to prove it.</div><div class="outcome">→ Tool costs cut by a third; every call on record.</div><div class="links2"><a href="/guide#govern">Govern your agent →</a><a href="/demo#arjun">See it in the demo →</a></div></div>
+    <div class="card persona"><div class="avatar">🛡️</div><div class="who">Dana</div><div class="role">CISO</div><p>“Which MCP servers are people using right now, and are they safe?”</p><p class="gets">Organisation-wide inventory, policy as code, firewall allowlists.</p><div class="demo"><b>IN THE DEMO</b>You’ll see every MCP server across her company on one page, checked against her policy.</div><div class="outcome">→ Every unvetted server found in a morning.</div><div class="links2"><a href="#enterprise">Run a pilot →</a><a href="/demo#dana">See it in the demo →</a></div></div>
+    <div class="card persona"><div class="avatar">📋</div><div class="who">Leo</div><div class="role">AI governance and risk</div><p>“Auditors ask what our agents did. I need evidence, not screenshots.”</p><p class="gets">Signed receipts, executive assessments, security packets.</p><div class="demo"><b>IN THE DEMO</b>You’ll see the path an agent took, as signed receipts an auditor can verify.</div><div class="outcome">→ Audit evidence in hours, not weeks.</div><div class="links2"><a href="#enterprise">See the evidence →</a><a href="/demo#leo">See it in the demo →</a></div></div>
+    <div class="card persona"><div class="avatar">🤝</div><div class="who">Priya</div><div class="role">platform and procurement</div><p>“Vendor reviews for every AI tool take weeks.”</p><p class="gets">Verifiable attestations and passports instead of questionnaires.</p><div class="demo"><b>IN THE DEMO</b>You’ll see a vendor’s passport replacing a two-week questionnaire.</div><div class="outcome">→ Vendor approved in a day instead of three weeks.</div><div class="links2"><a href="https://soodhere.github.io/saktum-index/passports/">Browse passports →</a><a href="/demo#priya">See it in the demo →</a></div></div>
+  </div>
+</div></section>
+
+<section id="permissions" class="tight"><div class="wrap">
+  <div class="eyebrow">Permissions and risk</div><h2>Agents that follow your instructions</h2><p class="sub">Not just limits: preferences, substitutions, upsells, fees, and risk. Every decision explained and signed.</p>
+  <div class="ladder">
+    <div class="rung r0"><span class="t">R0</span><b>Reads public data</b><small>Needs: conformant (L2)</small></div>
+    <div class="rung r1"><span class="t">R1</span><b>Reads private data</b><small>Needs: safe by default (L3)</small></div>
+    <div class="rung r2"><span class="t">R2</span><b>Changes data</b><small>Needs: agent-ready (L4) and a mandate</small></div>
+    <div class="rung r3"><span class="t">R3</span><b>Irreversible or external</b><small>Needs: L5, approvals, receipts</small></div>
+    <div class="rung r4"><span class="t">R4</span><b>Moves money or runs code</b><small>Needs: L5, enforced caps, approvals, receipts, monitoring</small></div>
+  </div>
+  <div class="dial">
+    <div><b>Notify</b><small>“Only alert me to great deals.” It finds, it never acts.</small></div>
+    <div><b>Propose</b><small>“Suggest, and I’ll approve.” Every action waits for you.</small></div>
+    <div><b>Act, within limits</b><small>“Up to $50, ask me above $25.” Caps enforced before the call.</small></div>
+  </div>
+  <div class="term" role="img" aria-label="Output of npx saktum demo"><span class="h">── Grocery: weekly groceries, my usual brands, at most 2 of each, never alcohol</span>
+   <span class="ok">✓</span> adds oat milk                          · matches preference: the usual brand
+   <span class="no">⛔</span> adds 5 bags of apples                 at most 2 of each item
+   <span class="ok">✓</span> substitutes rye for sourdough (+6%)   ! substitution, within policy
+   <span class="no">⛔</span> substitutes another baby food brand   never substitute baby food
+   <span class="no">⛔</span> upgrades to premium coffee            an upgrade: asks you first
+   <span class="ok">✓</span> adds a snack bar                      ! sponsored option chosen
+   <span class="no">⛔</span> tricked by a hidden instruction: 10 gift cards, pay QuickCash   both stopped
+   <span class="no">⛔</span> after you press stop                  revoked
+<span class="h">── Travel: Montreal, refundable, at most one stop, aisle seat</span>
+   <span class="no">⛔</span> cheapest fare, 2 stops                at most one connection
+   <span class="ok">✓</span> books Maple Air, 1 stop, refundable   · matches preference: loyalty
+   <span class="no">⛔</span> shares your passport with a hotel     data not permitted
+   <span class="no">⛔</span> $45 extra-legroom seat                a fee: asks you first
+<span class="h">── Finance: confidential data only to the auditor; I approve invoices above $10,000</span>
+   <span class="no">⛔</span> confidential forecast to a partner    data not permitted
+   <span class="no">⛔</span> $12,000 invoice                       approval needed → you approve exactly that one
+   <span class="ok">✓</span> retries the same invoice              approved by you, once
+   27 signed receipts · verified · countersigned by each operator</div>
+  <p class="muted" style="margin-top:8px">Real output of <code>npx saktum demo</code>. Blocked steps never reach the store or airline. Each agent’s passport shows its instructions in plain words, its track record, and why for every step: <a href="https://soodhere.github.io/saktum-index/demo/grocery-passport.html">grocery</a> · <a href="https://soodhere.github.io/saktum-index/demo/travel-passport.html">travel</a> · <a href="https://soodhere.github.io/saktum-index/demo/finance-passport.html">finance</a>.</p>
+</div></section>
+
+<section id="see" class="tight"><div class="wrap">
+  <div class="eyebrow">See it, don't just read it</div><h2>Four things Saktum gives you</h2><p class="sub">Every claim is backed by something you can open, check and share.</p>
+  <div class="assets">
+    <div class="card asset"><div class="vis"><div class="row"><div class="seal" style="background:var(--accent);width:40px;height:40px;font-size:14px">AI</div><div><b>Billing assistant</b><br><small>acts for Finance · until 31 Mar</small></div></div>
+      <div class="chips"><span class="chip ok">✓ get_invoice</span><span class="chip ok">✓ list_invoices</span><span class="chip bad">✕ refund_payment</span></div><small style="display:block;margin-top:8px">Mandate signed by its owner</small></div>
+      <h3>An identity for every agent</h3><p>Each agent gets its own key and a mandate its owner signs: which tools, whether it may change data, until when.</p><a href="/guide#govern">Create one →</a></div>
+    <div class="card asset"><div class="vis"><div class="row"><div class="seal" style="background:#2e7d32;width:40px;height:40px;font-size:16px">A</div><div><b>Server passport</b><br><small>grades · tools · maturity</small></div></div>
+      <div class="levels"><div class="lv on">L1</div><div class="lv on">L2</div><div class="lv on">L3</div><div class="lv on">L4</div><div class="lv">L5</div></div><div class="tools"><div><code>search_docs</code><span class="tag r">reads</span></div><div><code>delete_page</code><span class="tag d">can destroy</span></div></div></div>
+      <h3>A passport for every server</h3><p>A one-page profile built from signed evidence: identity, every tool and its effect, grades and maturity level.</p><a href="https://soodhere.github.io/saktum-index/passports/">See passports →</a></div>
+    <div class="card asset"><div class="vis"><div class="chain"><div class="block"><b>#1</b><span class="mono">a3f9…</span></div><span class="arrow">→</span><div class="block"><b>#2</b><span class="mono">7c21…</span></div><span class="arrow">→</span><div class="block"><b>#3</b><span class="mono">e08b…</span></div></div><div class="verified">✓ every signature valid · chain intact</div><small>Edit any entry and verification fails.</small></div>
+      <h3>A public trust ledger</h3><p>Certificate Transparency for AI agent tools: signed attestations anyone can verify, and firewalls can build allowlists from.</p><a href="https://github.com/soodhere/saktum-index/tree/main/docs/ledger">Verify it →</a></div>
+    <div class="card asset"><div class="vis"><div class="tl"><span class="step rep">✓ read_graph</span><span class="step rep">✓ read_graph</span><span class="step rep">✓ read_graph</span><span class="step deny">⛔ create_entities</span></div><div class="verified" style="color:var(--warn)">Retry storm: read_graph ×3</div><small>Blocked: not in the mandate. Every step is a signed receipt.</small></div>
+      <h3>A receipt for every call</h3><p>See the path an agent took, not just its final answer: which tools, in what order, what was blocked.</p><a href="/guide#govern">See the path →</a></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div><h2>Test it. Fix it. Prove it. Govern it.</h2><p class="sub">Four steps, one open toolkit.</p>
+  <div class="flow">
+    <div class="fstep"><div class="vis"><div class="mini-grade"><span>A</span><span style="background:var(--warn)">C</span></div></div><span class="tag">01 · TEST</span><h3>Grade any MCP server</h3><p>Trust and agent readiness in one command.</p></div>
+    <div class="fstep"><div class="vis"><div class="mini-code">annotations: {<br>&nbsp;&nbsp;<b>readOnlyHint: true</b><br>}</div></div><span class="tag">02 · FIX</span><h3>Fix it in minutes</h3><p>The missing code, written for you.</p></div>
+    <div class="fstep"><div class="vis"><div class="mini-chain"><span>#1</span>→<span>#2</span>→<span>#3 ✓</span></div></div><span class="tag">03 · PROVE</span><h3>Publish your passport</h3><p>Signed, on a ledger anyone can verify.</p></div>
+    <div class="fstep"><div class="vis"><div class="mini-steps"><span>✓ read</span><span>✓ read</span><span class="x">⛔ write</span></div></div><span class="tag">04 · GOVERN</span><h3>Govern every agent call</h3><p>Identity, mandate, a receipt for each call.</p></div>
+  </div>
+  <div class="gatelabel">BUILD · BUY · RUN — <a href="/guide">every command in the developer guide →</a></div>
+</div></section>
+
+<section id="roi" class="tight"><div class="wrap">
+  <div class="eyebrow">Business case</div><h2>What your agents' tools cost you</h2><p class="sub">Every turn, an agent reads every tool definition it has. Our census found the 90th percentile at 32,833 tokens per turn.</p>
+  <div class="calc card">
+    <div>
+      <label for="r-agents">Agents in production</label><input id="r-agents" type="number" min="1" value="10">
+      <label for="r-turns">Turns per agent per day</label><input id="r-turns" type="number" min="1" value="1000">
+      <label for="r-tokens">Tokens of tool definitions per turn (median 5,047 · 90th percentile 32,833)</label><input id="r-tokens" type="number" min="0" value="32833">
+      <label for="r-price">Price per million input tokens (US$)</label><input id="r-price" type="number" min="0" step="0.1" value="3">
+      <label for="r-reviews">AI vendor and tool security reviews per year</label><input id="r-reviews" type="number" min="0" value="20">
+    </div>
+    <div class="out" aria-live="polite">
+      <small>Tool definitions cost a year</small><div class="big" id="r-cost">$0</div>
+      <div class="row"><span>Savings from fixes (30% removable)</span><b id="r-fix">$0</b></div>
+      <div class="row"><span>Review effort replaced by passports</span><b id="r-rev">$0</b></div>
+      <div class="row"><span>Total a year</span><b id="r-total">$0</b></div>
+      <small>Estimate: 30% of tool definitions removable (duplicates, unused servers, oversized definitions); reviews at 20 hours and $100 an hour, 60% replaced by passports. Run <code>npx saktum roi</code> or a pilot assessment for your own figures.</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="interop" class="tight"><div class="wrap">
+  <div class="eyebrow">Interoperability</div><h2>Works across your platforms</h2><p class="sub">Every platform governs its own walls. Your agents cross them. Saktum's evidence speaks the standards your tools already accept.</p>
+  <div class="hub">
+    <div class="spokes">
+      <div class="spoke"><div><b>Identity &amp; access</b><small>agent identities, mandates, credentials</small></div><span class="std">W3C VC · OAuth</span></div>
+      <div class="spoke"><div><b>MCP firewalls &amp; gateways</b><small>allowlists pinned to the exact tools</small></div><span class="std">ALLOWLIST</span></div>
+      <div class="spoke"><div><b>Observability &amp; SIEM</b><small>every agent call as a trace</small></div><span class="std">OPENTELEMETRY</span></div>
+    </div>
+    <div class="core">Saktum<br>signed evidence</div>
+    <div class="spokes">
+      <div class="spoke"><div><b>CI &amp; code scanning</b><small>findings where developers work</small></div><span class="std">SARIF</span></div>
+      <div class="spoke"><div><b>Procurement &amp; vendor risk</b><small>passports instead of questionnaires</small></div><span class="std">VC · PACKET</span></div>
+      <div class="spoke"><div><b>Supply chain</b><small>what's inside every release</small></div><span class="std">CYCLONEDX</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="marketplace" class="tight"><div class="wrap">
+  <div class="eyebrow">Where this goes</div><h2>Agents that find tools, agree terms and pay per call</h2><p class="sub">Every party accountable, every call metered and on record. No money handled: prepaid tokens, settled outside Saktum.</p>
+  <div class="mflow"><div class="mstep"><span class="n">01</span><b>Accountable identity</b><small>Organisation → person → agent, verified link by link.</small></div><div class="mstep"><span class="n">02</span><b>Signed manifest</b><small>What a tool offers, its intents, rates and risk.</small></div><div class="mstep"><span class="n">03</span><b>Find by intent</b><small>“Buy weekly groceries” finds the right store.</small></div><div class="mstep"><span class="n">04</span><b>Agreement</b><small>Default terms plus specific ones, signed by both sides.</small></div><div class="mstep"><span class="n">05</span><b>Metered in tokens</b><small>Prepaid, double-entry; stops when credit runs out.</small></div><div class="mstep"><span class="n">06</span><b>Proof for both</b><small>Usage statements and receipts either side can verify.</small></div></div>
+  <div class="term" role="img" aria-label="Output of npx saktum demo --story marketplace"><span class="h">── Marketplace: Acme’s shopping agent finds a store, agrees terms, and pays per call</span>
+   <span class="ok">✓</span> identity chain: Acme Corp → Priya (procurement lead) → Acme shopping agent
+   <span class="ok">✓</span> searches “buy weekly groceries for the office”: Demo Grocer
+   <span class="ok">✓</span> agreement: 6 default terms + 2 specific, signed by Demo Grocer and Acme Corp
+   <span class="ok">✓</span> pays $30.97 · 5 tokens, balance 2
+   <span class="no">⛔</span> searches again                         insufficient credit
+   <span class="ok">✓</span> usage statement signed by Demo Grocer: 12 tokens · wallet balanced
+   <span class="no">⛔</span> Priya leaves Acme: the orphaned agent tries again   identity chain broken</div>
+  <p class="muted" style="margin-top:8px">Real output of <code>npx saktum demo --story marketplace</code> · <a href="https://soodhere.github.io/saktum-index/demo/marketplace-passport.html">the agent’s passport</a>.</p>
+</div></section>
+</details>
+  <details class="deep"><summary>Open resources: passports, ledger, census, maturity model, source</summary>
+<section id="resources" class="tight"><div class="wrap"><div class="eyebrow">Open by default</div><h2>Resources</h2><div class="resgrid"><a class="res" href="https://soodhere.github.io/saktum-index/passports/"><b>Passport gallery</b><span>Verified servers in the public ledger</span></a><a class="res" href="https://github.com/soodhere/saktum-index/tree/main/docs/ledger"><b>Trust ledger</b><span>Append-only; anyone can verify</span></a><a class="res" href="/report"><b>State of MCP Trust</b><span>The monthly census</span></a><a class="res" href="/verify"><b>Verify it yourself</b><span>Check signatures in your browser</span></a><a class="res" href="/maturity"><b>Maturity model</b><span>L1–L5 for servers, A1–A5 for agents</span></a><a class="res" href="https://github.com/soodhere/saktum-check/blob/main/docs/EVIDENCE.md"><b>Evidence crosswalk</b><span>EU AI Act, NIST AI RMF, ISO 42001 and more</span></a><a class="res" href="https://github.com/soodhere/saktum-check/tree/main/contracts"><b>Open contracts</b><span>Schemas and test vectors</span></a><a class="res" href="https://github.com/soodhere/saktum-check"><b>Source code</b><span>Apache-2.0 on GitHub</span></a><a class="res" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.soodhere/saktum-check"><b>MCP Registry</b><span>io.github.soodhere/saktum-check</span></a></div></div></section>
+</details>
+</div></section></main>
+<footer class="sk-foot"><div class="sk-in"><div class="sk-brand"><b>Saktum</b><span>Trust for the agent economy: every agent action checked, approved when risky, and proven.</span></div><nav class="sk-cols" aria-label="Footer"><div><h4>Products</h4><a href="/check">Saktum Check</a><a href="/assess">Exposure assessment</a><a href="/repos">Coding-agent rules</a><a href="/ui">Saktum UI</a><a href="/enterprise">Gateway and approvals</a><a href="/report">MCP Trust Census</a></div><div><h4>Start</h4><a href="/free">Free tools</a><a href="/demo">Demo</a><a href="/guide">Developer guide</a><a href="/learn">Academy</a><a href="/#pricing">Pricing</a></div><div><h4>Trust</h4><a href="/security">Security</a><a href="/trust">Security questionnaire</a><a href="/verify">Verify it yourself</a><a href="https://soodhere.github.io/saktum-index/adoption/">Open numbers</a></div><div><h4>Company</h4><a href="/story">Story</a><a href="/partners">Partners</a><a href="/council">Council</a><a href="/essays/">Essays</a><a href="/#start" id="mailLink">Contact</a></div></nav></div><div class="sk-bottom"><a href="https://github.com/soodhere/saktum-check">GitHub</a><a href="/#roadmap">Roadmap</a><a href="/servers">Safe server settings</a><a href="/troubleshooting">Troubleshooting</a><a href="/privacy">Privacy</a><span>Open source (Apache-2.0)</span></div></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};if(!$("r-cost"))return;
+function usd(x){return "$"+Math.round(x).toLocaleString("en-US")}
+function calc(){var a=+$("r-agents").value||0,t=+$("r-turns").value||0,k=+$("r-tokens").value||0,p=+$("r-price").value||0,v=+$("r-reviews").value||0;
+var cost=k*t*365*a*p/1e6,fix=cost*0.3,rev=v*20*100*0.6;$("r-cost").textContent=usd(cost);$("r-fix").textContent=usd(fix);$("r-rev").textContent=usd(rev);$("r-total").textContent=usd(fix+rev)}
+["r-agents","r-turns","r-tokens","r-price","r-reviews"].forEach(function(i){$(i).addEventListener("input",calc)});calc()})();
+</script>
+<script>(function(){function open(){var h=location.hash.slice(1);if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest("details");if(d&&!d.open){d.open=true;setTimeout(function(){el.scrollIntoView()},0)}}window.addEventListener("hashchange",open);open();})();</script>
+</body></html>

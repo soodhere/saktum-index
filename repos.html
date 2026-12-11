@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rules for coding agents · Saktum</title><meta name="description" content="One rules file in the repository: coding agents are blocked from force pushes, data deletion and secret leaks, and ask before deploys. Every decision is signed.">
+<style>:root{--bg:#f7f7fb;--card:#fff;--ink:#16161d;--ink-2:#55556a;--line:#e3e2ec;--accent:#5a3fc0;--accent-2:#ece8fb;--ok:#2e7d32;--warn:#b7791f;--soft:#f1f0f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f15;--card:#18181f;--ink:#ededf5;--ink-2:#a6a6ba;--line:#2b2b38;--accent:#9a86ef;--accent-2:#252038;--ok:#7fd287;--warn:#f0c060;--soft:#1e1e28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f15;--card:#18181f;--ink:#ededf5;--ink-2:#a6a6ba;--line:#2b2b38;--accent:#9a86ef;--accent-2:#252038;--ok:#7fd287;--warn:#f0c060;--soft:#1e1e28;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:var(--accent)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar::-webkit-scrollbar{display:none}.bar{scrollbar-width:none;max-width:980px;margin:0 auto;padding:10px 18px;display:flex;gap:16px;align-items:center;overflow-x:auto;white-space:nowrap}.bar b a{color:var(--ink);text-decoration:none}.bar a{color:var(--ink-2);text-decoration:none;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}h1{font-size:clamp(28px,5vw,40px);margin:8px 0}h2{margin:32px 0 10px;font-size:22px}.k{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px}.muted{color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border-top:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tag{display:inline-block;font:600 12px ui-monospace,Menlo,Consolas,monospace;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}.live{color:var(--ok);border-color:var(--ok)}.next{color:var(--accent);border-color:var(--accent)}.later{color:var(--warn);border-color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:600}code{font:14px ui-monospace,Menlo,Consolas,monospace}</style><style>footer.sk-foot{display:block;margin:48px 0 0;padding:28px 18px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line,#e3e2ec);background:transparent;color:var(--ink-2,#55556a);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+footer.sk-foot .sk-in{max-width:1100px;margin:0 auto;display:flex;gap:32px;justify-content:space-between;flex-wrap:wrap}
+footer.sk-foot .sk-brand{display:flex;flex-direction:column;gap:4px;max-width:300px}footer.sk-foot .sk-brand b{color:var(--ink,#16161d);font-size:16px}
+footer.sk-foot .sk-cols{display:grid;grid-template-columns:repeat(3,minmax(140px,auto));gap:28px}footer.sk-foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#16161d)}
+footer.sk-foot .sk-cols a{display:block;color:var(--ink-2,#55556a);text-decoration:none;padding:3px 0}footer.sk-foot .sk-cols a:hover{color:var(--accent,#5a3fc0)}
+footer.sk-foot .sk-legal{max-width:1100px;margin:20px auto 0;font-size:12.5px}
+@media (max-width:640px){footer.sk-foot .sk-cols{grid-template-columns:1fr 1fr}}
+@media print{footer.sk-foot{display:none}}</style><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script><style>pre{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+.lede{font-size:18px;color:var(--ink-2);max-width:760px}.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.doors a.card{display:block;text-decoration:none;color:var(--ink)}
+.doors a.card:hover{border-color:var(--accent)}.doors b{font-size:17px}.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-2);color:var(--accent)}
+.lv-read{color:var(--ok);font-weight:600}.lv-change{color:var(--warn);font-weight:600}.lv-high{color:#c62828;font-weight:600}@media (prefers-color-scheme:dark){.lv-high{color:#ef9a9a}}
+.btn2{display:inline-block;border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:10px;padding:9px 15px;font-weight:600}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+td code,li code,p code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:6px}h1{overflow-wrap:anywhere}td code{overflow-wrap:normal}
+@media (max-width:600px){table.st td:nth-child(4),table.st th:nth-child(4){display:none}td,th{padding:8px 5px}}</style></head><body>
+<!--skx--><div class="skx" role="banner"><div class="skx-in"><a class="skx-logo" href="/"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 15.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Saktum</a><button class="skx-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="skx-menu"><span></span></button><div class="skx-menu" id="skx-menu" role="navigation" aria-label="Main"><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Products</button><div class="skx-panel"><small>Discover</small><a href="/check"><b>Saktum Check</b><span>Test and grade any MCP server, with fixes</span></a><a href="/assess"><b>Exposure assessment</b><span>See what your team's agents can reach</span></a><a href="/exposure-check"><b>Exposure check in your browser</b><span>Paste a configuration, see what it can reach</span></a><a href="/agent-identity"><b>Agent identity check</b><span>Is the agent you are about to call who it says it is?</span></a><a href="/report"><b>MCP Trust Census</b><span>The state of 2,404 public MCP servers, monthly</span></a><small>Govern</small><a href="/repos"><b>Rules for coding agents</b><span>One file every agent in the repository follows</span></a><a href="/ui"><b>Saktum UI and team view</b><span>Every agent live, in one place, with cost next to risk</span></a><a href="/enterprise"><b>Gateway and approvals</b><span>Every agent call checked; risky ones wait for a person</span></a><small>Prove</small><a href="/verify"><b>Receipts</b><span>Signed proof of each action, anyone can verify</span></a><a href="https://soodhere.github.io/saktum-index/passports/"><b>Passports and trust ledger</b><span>Public, verifiable trust for MCP servers</span></a><a href="/review-pack"><b>Security-review pack</b><span>Answer a buyer's security review with signed evidence</span></a><a href="/evidence-map"><b>Evidence map</b><span>AIUC-1 controls for coding agents, item by item</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Solutions</button><div class="skx-panel"><a href="/enterprise"><b>For enterprises</b><span>Four-week pilot, security review, evidence</span></a><a href="/pilot"><b>Pilot kit</b><span>A design-partner pilot set up in under 30 minutes</span></a><a href="/industries/"><b>By industry</b><span>Legal, finance, health, retail and more</span></a><a href="/security"><b>Security</b><span>Threat model, architecture, how we keep keys safe</span></a><a href="/partners"><b>For security partners</b><span>Run branded assessments for clients</span></a><a href="/stories"><b>Stories</b><span>What goes wrong with agents, and what stops it</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Developers</button><div class="skx-panel"><a href="/free"><b>Free tools</b><span>Four things you can do in one minute</span></a><a href="/guide"><b>Developer guide</b><span>Install, every command, CI</span></a><a href="/learn"><b>Saktum Academy</b><span>19 short lessons, hands on</span></a><a href="/servers"><b>Safe server settings</b><span>What to allow for 22 popular servers</span></a><a href="https://github.com/soodhere/saktum-check"><b>GitHub</b><span>Open source, Apache-2.0</span></a></div></div><div class="skx-dd"><button class="skx-top" type="button" aria-expanded="false">Resources</button><div class="skx-panel"><a href="/#vision"><b>The vision</b><span>The witness for every agent action</span></a><a href="/depth"><b>Saktum in depth</b><span>Board questions, security gaps, economics, marketplace</span></a><a href="/story"><b>The story in six scenes</b><span>AI that acts for us, made safe</span></a><a href="/essays/"><b>Essays</b><span>Ideas behind agent trust</span></a><a href="https://soodhere.github.io/saktum-index/adoption/"><b>Open numbers</b><span>Public signals of use, weekly</span></a><a href="https://soodhere.github.io/saktum-index/exposure/"><b>State of agent exposure</b><span>What agents on real machines can reach</span></a><a href="/compare"><b>How Saktum compares</b><span>Against other agent-security approaches</span></a><a href="/trust"><b>Security questionnaire</b><span>Pre-answered for vendor reviews</span></a></div></div><a class="skx-link" href="/#pricing">Pricing</a><span class="skx-sp"></span><a class="skx-btn" href="/demo">Demo</a><a class="skx-btn skx-pri" href="/free">Try free</a></div></div></div><!--/skx--><main>
+<div class="k">Free · for engineering teams</div><h1>Rules for coding agents, shared by the whole team</h1>
+<p class="lede">Coding agents push, delete, install packages and deploy. Today what stops them is a prompt and each person's own settings. Saktum adds one file to the repository, checked before every action, the same for everyone who works there, whichever agent they use.</p>
+<p>First, see what your coding agent already did. <code>replay</code> reads Claude Code's local history and checks every past action against the rules; nothing leaves your machine, and <code>--markdown</code> gives counts only, to share with the team:</p>
+<pre>npx saktum replay                                    # the last 30 days: what would have been blocked, or asked
+npx saktum replay --markdown                         # counts only</pre>
+<p>Then put the rules on it:</p>
+<pre>npx saktum rules init --cursor --git-hooks           # .saktum/agents.yml, the Claude Code and Cursor hooks, git hooks
+npx saktum rules status                              # proves the hook runs and blocks a test force push
+npx saktum rules check "git push --force origin main"   # DENY, and the rule that decided</pre>
+<h2>What the defaults do</h2>
+<div class="wrap"><table class=""><tr><th>Blocked</th><th>Asks a person first</th><th>Left to the agent's own settings</th></tr><tr><td>Force pushes · wiping a folder · DROP or TRUNCATE · piping a download into a shell · editing CI workflows or the rules file · reading <code>.env</code> and private keys · any action carrying a credential</td><td>Pushes · resets and cleans · recursive deletes · npm publish · terraform apply and destroy · kubectl delete and apply · merging pull requests · MCP tools that delete or send · writing outside the repository · <b>installing a package whose name imitates a popular one</b> (<code>reqeusts</code>, <code>loadsh</code>) · <b>tools from MCP servers not on the project's approved list</b> · skipping git hooks with <code>--no-verify</code></td><td>Everything else: tests, builds, reading code, editing source files</td></tr></table></div>
+<p class="muted">Rules only tighten. They block or ask; they never allow more than the agent's own permission settings. Start with <code>mode: observe</code> to record what would have been blocked without blocking anything.</p>
+<h2>Every agent, and git itself</h2>
+<div class="wrap"><table class=""><tr><th>Agent</th><th>How</th><th>What it checks</th></tr><tr><td><b>Claude Code</b></td><td><code>rules init</code> (PreToolUse and PostToolUse hooks)</td><td>Every tool call before it runs; records what ran</td></tr><tr><td><b>Cursor</b></td><td><code>rules init --cursor</code> (Cursor hooks, beta)</td><td>Shell commands, MCP tools and file reads before they run (Cursor has no hook before a file edit)</td></tr><tr><td><b>Any other agent</b></td><td><code>saktum hook generic</code> from its hook or wrapper</td><td>JSON in, a decision out; exit code 2 when denied</td></tr><tr><td><b>Git, for everyone</b></td><td><code>rules init --git-hooks</code></td><td>Force pushes to protected branches and commits that add credentials, whoever runs git</td></tr></table></div>
+<p class="muted">Package installs: names are checked against popular npm, PyPI, crates.io, RubyGems and Go packages on your machine. Turn on <code>packages.osv</code> to also check exact versions against the public OSV vulnerability database (it receives package names and versions only).</p>
+<h2>The whole company at once</h2>
+<p>Deploy one organisation rules file and Claude Code managed settings with your device management; every repository gets the baseline, merged with its own rules (merging only tightens).</p>
+<pre>npx saktum rules managed --os macos --org-rules /etc/saktum/agents.yml</pre>
+<h2>Which models, and what it costs</h2>
+<p>The Claude Code hook reads the model and token counts from the session's own transcript on the developer's machine (never the conversation itself). The model goes into each receipt. List approved models, and a session on another model asks first until someone signs an approval; add your provider's prices to see cost next to risk.</p>
+<pre>models:
+  approved: [claude-sonnet-*]
+  unapproved: ask
+cost:
+  prices: {"claude-sonnet-*": {input: 3, output: 15}}   # your provider's prices, in US dollars per million tokens
+
+npx saktum model approve claude-opus-4-1 --by "Asha"   # signed; commit .saktum/model-approvals.json</pre>
+<p class="muted">This works for Claude Code today (not yet for Cursor or other agents). Saktum never invents a price: without <code>cost.prices</code> it shows tokens.</p>
+<h2>Block an agent in one step</h2>
+<pre>npx saktum agents block cursor --by "Asha" --reason "pilot on Claude Code only"</pre>
+<p>Every action that agent tries in the repository is refused, with who blocked it and why. The block is signed and kept in <code>.saktum/blocked.json</code>; commit it to block it on every machine. <code>saktum agents unblock cursor</code> undoes it. The same button is in <a href="/ui">the Saktum UI</a>.</p>
+<h2>Check a skill before you install it</h2>
+<pre>npx saktum check --skill ./some-skill</pre>
+<p>Skills are instructions and scripts that run with the agent's permissions. The check reads the files (nothing runs) and grades the skill: hidden instructions, including invisible characters and comments; scripts that download and run code, read credential files, send environment variables out or make themselves persistent; credentials in the files; look-alike package installs; and what the skill can reach.</p>
+<h2>Show reviewers what the agent did</h2>
+<p>Every decision (allowed, asked or blocked) is signed into a hash chain that shows any later edit, one file per agent session in <code>.saktum/receipts/</code>, so branches never conflict. When a person approves an action, a second receipt records that it ran. Put the summary on the pull request:</p>
+<pre>npx saktum receipts pr-summary .saktum/receipts</pre>
+<div class="card"><b>Agent work receipt</b><p class="muted" style="margin:6px 0">42 agent action(s): <b>1 blocked</b>, <b>3 sent to a person</b> (2 approved and ran), the rest within the repository rules.<br>Integrity: verified · Most used: Edit ×18, Bash ×14, Read ×10<br>Blocked: Bash: git push --force</p></div>
+<p>Or check it in CI. The job fails if a receipt was changed:</p>
+<pre>- uses: soodhere/saktum-check@v0.24.0
+  with:
+    rules: "true"
+    receipts: ".saktum/receipts"</pre>
+<h2>Show it</h2><p>A badge for your README, and an optional topic that lists the repository on the public <a href="https://soodhere.github.io/saktum-index/adoption/">open numbers</a> page:</p><pre>npx saktum rules badge</pre><p><img src="/badges/rules.svg" alt="coding agents: Saktum rules" width="196" height="20"></p>
+<h2>The rules file</h2><p class="muted">Plain YAML with comments. Patterns use <code>*</code> wildcards, or <code>re:</code> for a regular expression; <code>!</code> excludes.</p>
+<details><summary>Show the default <code>.saktum/agents.yml</code></summary><pre># Saktum repository rules: what coding agents may do in this repository.
+# Checked before every agent action (Claude Code hook: saktum hook claude-code). Commit this file so the whole team
+# shares it. Rules only tighten: they block or ask, never allow more than the agent&#x27;s own settings.
+# Patterns: plain text with * wildcards, or &quot;re:&quot; followed by a regular expression. Lists accept &quot;!&quot; to exclude.
+version: 1
+mode: enforce            # enforce | observe (observe records what would have been blocked, blocks nothing)
+
+commands:                # shell commands, checked part by part (a &amp;&amp; b; c | d)
+  deny:
+    - &quot;re:^git\\s+push\\b.*\\s(--force|-f)(\\s|$)&quot;        # force push (use --force-with-lease, which asks)
+    - &quot;re:^rm\\s+-[a-zA-Z]*(rf|fr)[a-zA-Z]*\\s+(/|~|\\$HOME|\\.|\\*)(\\s|/?$)&quot;   # delete everything
+    - &quot;re:\\b(drop|truncate)\\s+(table|database|schema)\\b&quot;   # destroy data
+    - &quot;re:(curl|wget)[^|]*\\|\\s*(sudo\\s+)?(sh|bash|zsh)\\b&quot;   # run a script from the internet
+  ask:
+    - &quot;git push*&quot;
+    - &quot;git reset --hard*&quot;
+    - &quot;git clean *&quot;
+    - &quot;re:^rm\\s+-[a-zA-Z]*r&quot;
+    - &quot;npm publish*&quot;
+    - &quot;pnpm publish*&quot;
+    - &quot;terraform apply*&quot;
+    - &quot;terraform destroy*&quot;
+    - &quot;kubectl delete *&quot;
+    - &quot;kubectl apply *&quot;
+    - &quot;gh pr merge*&quot;
+    - &quot;gh release *&quot;
+    - &quot;re:\\bgit\\b.*\\s--no-verify\\b&quot;   # skipping the git hooks below
+
+files:
+  protect:               # agents may not change these
+    - &quot;.github/workflows/**&quot;
+    - &quot;.saktum/**&quot;
+    - &quot;*.pem&quot;
+    - &quot;id_rsa*&quot;
+  ask:                   # changes need a person to say yes
+    - &quot;package.json&quot;
+    - &quot;Dockerfile&quot;
+    - &quot;*.tf&quot;
+  no_read:               # agents may not read these
+    - &quot;.env&quot;
+    - &quot;.env.*&quot;
+    - &quot;!.env.example&quot;
+    - &quot;*.pem&quot;
+    - &quot;id_rsa*&quot;
+  outside_repo: ask      # writing outside this repository: allow | ask | deny
+
+tools:                   # any agent tool by name, including MCP tools (mcp__server__tool)
+  deny: []
+  ask:
+    - &quot;mcp__*__delete*&quot;
+    - &quot;mcp__*__send*&quot;
+
+secrets: deny            # an action that carries a credential (API key, token, private key): deny | ask | off
+secrets_except:          # files where realistic fake keys are expected (writes only)
+  - &quot;test/**&quot;
+  - &quot;tests/**&quot;
+  - &quot;**/fixtures/**&quot;
+  - &quot;*.test.*&quot;
+  - &quot;*.spec.*&quot;
+receipts: .saktum/receipts/   # signed, hash-chained record of every decision, one file per agent session
+                              # (unique names, so branches never conflict; omit to keep none)
+
+packages:                # packages agents install (npm, pip, uv, poetry, cargo, gem, go)
+  lookalike: ask         # a name one or two characters from a popular package: deny | ask | off
+  vulnerable: ask        # known vulnerabilities in an exact version: deny | ask | off (needs osv: on)
+  osv: off               # on: check exact versions against the public OSV database (sends names and versions only)
+  allow: []              # names that look like a popular package on purpose
+
+servers:                 # MCP servers agents may use in this repository (rules init fills this from the project)
+  approved: []           # empty: no check
+  unlisted: ask          # a tool from a server not on the list: deny | ask | off
+
+git:                     # git hooks (saktum rules init --git-hooks): a backstop for every agent and person
+  protected_branches: [main, master]
+  force_push: deny       # rewriting a protected branch&#x27;s history: deny | off
+  secrets: deny          # a commit that adds a credential (outside secrets_except): deny | off
+
+models:                  # which models coding agents may use (read from the agent&#x27;s session record; Claude Code)
+  approved: []           # empty: no check. Patterns, for example claude-sonnet-* (saktum model approve adds one, signed)
+  unapproved: ask        # a session on a model not approved: deny | ask | off
+
+cost:                    # optional: show cost next to risk (saktum ui, saktum agents). Without prices, tokens only.
+  prices: {}             # US dollars per million tokens, by model pattern, from your provider&#x27;s price list. Example:
+                         #   &quot;claude-sonnet-*&quot;: { input: 3, output: 15, cache_read: 0.3, cache_write: 3.75 }
+</pre></details>
+<h2>Honest limits</h2><ul><li>Shell rules are pattern checks, not a sandbox: a determined agent could hide a command. Use them with the agent's own permissions, not instead of them.</li>
+<li>If the hook cannot run, Claude Code allows the action. <code>rules init</code> uses an installed saktum when it finds one (about 0.2 seconds per action, works offline), otherwise npx; <code>rules status</code> shows which, and whether it works.</li>
+<li>Test files may contain realistic fake keys; the defaults allow them in <code>test/</code>, <code>tests/</code>, fixtures and <code>*.test.*</code> files.</li>
+<li>Cursor's hooks are in beta and have no hook before a file edit: protected files are enforced for Cursor by the git hooks and in review. Field names can change between Cursor versions; <code>rules status</code> shows whether the hook is wired.</li>
+<li>Git hooks can be skipped with <code>--no-verify</code> (the agent rules ask before that). If saktum cannot run, a git hook warns and lets git continue, so a broken tool never stops work.</li>
+<li>Receipts are signed with each developer's key: they prove the record wasn't changed, not who ran the agent.</li></ul>
+</main>
+<footer class="sk-foot"><div class="sk-in"><div class="sk-brand"><b>Saktum</b><span>Trust for the agent economy: every agent action checked, approved when risky, and proven.</span></div><nav class="sk-cols" aria-label="Footer"><div><h4>Products</h4><a href="/check">Saktum Check</a><a href="/assess">Exposure assessment</a><a href="/repos">Coding-agent rules</a><a href="/ui">Saktum UI</a><a href="/enterprise">Gateway and approvals</a><a href="/report">MCP Trust Census</a></div><div><h4>Start</h4><a href="/free">Free tools</a><a href="/demo">Demo</a><a href="/guide">Developer guide</a><a href="/learn">Academy</a><a href="/#pricing">Pricing</a></div><div><h4>Trust</h4><a href="/security">Security</a><a href="/trust">Security questionnaire</a><a href="/verify">Verify it yourself</a><a href="https://soodhere.github.io/saktum-index/adoption/">Open numbers</a></div><div><h4>Company</h4><a href="/story">Story</a><a href="/partners">Partners</a><a href="/council">Council</a><a href="/essays/">Essays</a><a href="/#start" id="mailLink">Contact</a></div></nav></div><div class="sk-bottom"><a href="https://github.com/soodhere/saktum-check">GitHub</a><a href="/#roadmap">Roadmap</a><a href="/servers">Safe server settings</a><a href="/troubleshooting">Troubleshooting</a><a href="/privacy">Privacy</a><span>Open source (Apache-2.0)</span></div></footer></body></html>

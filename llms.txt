@@ -1,0 +1,44 @@
+# Saktum
+> The boundary layer for AI agents and the tools they call: no code changes, identity chained to accountable people, refusals that steer, and signed evidence counterparties and auditors can verify (Saktum receipts and TRACE records).
+
+Where Saktum fits: gateways route agent calls, agent ops platforms run and tune agents and show what they cost, cloud platforms govern agents inside their own walls, prompt security screens model input and output. Saktum stops risky actions before they run and is the proof layer that works with all of them: what each agent was allowed to do, who approved it and what it did, in signed records a third party can verify without trusting the vendor.
+
+- Product: Saktum Check, open source (Apache-2.0): https://github.com/soodhere/saktum-check (npm: saktum)
+- Govern a server your client already uses, in one command: npx -y saktum setup
+- Run centrally for many agents: saktum gateway serve --config gateway.json
+- Check a server: npx -y saktum check -- npx -y <package>
+- Draft governance: npx -y saktum draft -- npx -y <package>
+- Govern calls: saktum proxy --mandate agent-mandate.json --enforce --receipts receipts.jsonl -- <server>
+- Local console: saktum console (receipts, outcomes, approvals)
+- Agent-to-agent: saktum a2a-proxy --upstream <peer>
+- Verify evidence: saktum receipts verify receipts.jsonl --trust trusted-keys.json (VERIFIED, INCOMPLETE, UNVERIFIABLE, TAMPERED)
+- Saktum Academy (free four-week course, every command with a practice kit): https://saktum.vercel.app/learn
+- Pages: https://saktum.vercel.app/demo, /stories, /check, /industries/legal, /enterprise, /security, /compare, /verify, /guide, /troubleshooting
+- Honest limits: governs only calls through it; software-only evidence until a TEE option; no in-process behaviour monitoring.
+
+Where Saktum starts: engineering teams whose coding agents touch real repositories (npx saktum rules init) and security teams asked to approve MCP servers and agents (npx saktum exposure).
+
+## Essays
+- Agents just got hands: https://saktum.vercel.app/essays/agents-just-got-hands (Once AI agents use real tools, the question changes from what they say to what they do. Governance has to move to where the action happens.)
+- Prompts are not controls: https://saktum.vercel.app/essays/prompts-are-not-controls (Telling a model to follow rules is a request, not enforcement. Safety for agents that act needs checks the model cannot talk its way around.)
+- Why your own logs won’t convince anyone: https://saktum.vercel.app/essays/why-your-own-logs-wont-convince-anyone (When an agent acts for one company inside another, a record the operator keeps about itself isn’t enough. Evidence has to be something the other side can check.)
+- What we learned checking 2,404 MCP servers: https://saktum.vercel.app/essays/what-we-learned-checking-2404-mcp-servers (In December we examined the MCP ecosystem agents depend on. The basics are in good shape. Readiness for autonomous agents is not.)
+- Approve the action, not the agent: https://saktum.vercel.app/essays/approve-the-action-not-the-agent (Human oversight works when people approve one specific action at the moment it matters, and when refusals help the agent correct itself.)
+
+## Free tools (v0.23)
+- [Agent exposure assessment](/assess): `npx saktum exposure --html exposure.html` reads agent configuration only (starts nothing, calls nothing) and reports what agents can reach and what nothing governs; `--merge` combines machines; `--brand` for partners.
+- [Exposure check in your browser](/exposure-check): paste an MCP client configuration (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf) and see the same findings and agent map as `npx saktum exposure`; runs in the browser, nothing uploaded.
+- [Saktum UI and team view](/ui): `npx saktum ui` opens a local page with live agent decisions, every agent (identity, actions, cost next to risk, one-click block), the exposure map and the team view; `--demo` shows it with sample data. `npx saktum check --skill <folder>` grades an agent skill.
+- [Check an agent's identity](/agent-identity): `npx saktum check --agent-card <url|file>` grades an A2A agent card (brand claims, look-alikes, TLS, signatures); `saktum a2a-proxy --verify-card deny` refuses calls to a peer whose card fails.
+- [Security-review pack](/review-pack): `npx saktum review-pack saktum-report.json` builds a signed folder for a buyer's security review (answers from evidence only); `saktum verify-pack` checks it. Attestations lapse after 90 days unless renewed (`attest --valid-days`, `attest-status`).
+- [Pilot kit](/pilot): `npx saktum pilot init --org <name> --repos <dirs>` sets up a design-partner pilot in under 30 minutes; `saktum pilot status` runs seven health checks.
+- Replay: `npx saktum replay` reads Claude Code's local history and shows which past agent actions the rules would have blocked or sent to a person; nothing is uploaded, and `--markdown` gives counts only.
+- Commit receipts: with `saktum rules init --git-hooks` every commit carries a signed `Saktum-Receipt` trailer; `saktum commits check <range>` (or the GitHub Action's `commit-receipts: agent`) fails agent-made commits made without the hooks or changed after signing.
+- SIEM and frameworks: `saktum receipts siem --format cef|splunk|ndjson`; review packs map evidence to NIST AI RMF, ISO/IEC 42001 and the EU AI Act (alignment, not certification).
+- [Rules for coding agents](/repos): `npx saktum rules init` adds .saktum/agents.yml and a Claude Code PreToolUse hook; blocks force pushes, data deletion and secret leaks; asks before pushes and deploys; signed receipts, one file per agent session in .saktum/receipts/; `saktum rules status` proves the hook blocks; `saktum receipts pr-summary .saktum/receipts` for pull requests.
+- [Safe settings for popular MCP servers](/servers): which tools to allow and which should ask first.
+- [Security questionnaire](/trust), [Partners](/partners), [Design-partner council](/council).
+
+## Vision
+Saktum (Sanskrit sakshi, witness + Latin factum, deed: a witnessed deed) is the trust layer for the agent economy. It works at the three gates where trust is decided: build (test and grade tools in CI), buy (passports, a public trust ledger, evidence for procurement) and run (identity, rules, approvals and a signed receipt on every call). Long form: /depth.
+- [Evidence map: AIUC-1 and coding agents](https://saktum.vercel.app/evidence-map): what Saktum v0.24 produces for each AIUC-1 control coding agents are asked about. Evidence, not certification.

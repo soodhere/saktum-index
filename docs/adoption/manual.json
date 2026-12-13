@@ -1,0 +1,35 @@
+{
+  "baselineDate": "2026-12-08",
+  "gateDate": "2027-01-31",
+  "goals": {
+    "stars": 300,
+    "publicRulesFiles": 20,
+    "reposWithRulesTopic": 10,
+    "officeHours": 25,
+    "partnerCalls": 10,
+    "pilots": 3
+  },
+  "counts": {
+    "officeHours": 0,
+    "partnerCalls": 0,
+    "pilots": 0
+  },
+  "log": [
+    {
+      "date": "2026-12-08",
+      "text": "Baseline taken, before any public launch."
+    },
+    {
+      "date": "2026-12-10",
+      "text": "v0.24 released: replay, commit receipts, review pack, pilot kit."
+    },
+    {
+      "date": "2026-12-11",
+      "text": "v0.25 released: wrapped (a shareable year in review), Codex history, an agent files check in the CLI and the browser, AIUC-1 evidence, rules office hours."
+    },
+    {
+      "date": "2026-12-17",
+      "text": "Next: the first public launch."
+    }
+  ]
+}

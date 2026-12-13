@@ -42,6 +42,13 @@ At scale, `.github/workflows/census.yml` runs steps 1 to 4 across up to 20 paral
 | L4 | Agent-ready | Agent readiness A (annotations, descriptions, context cost) |
 | L5 | Assured | npm provenance and no install scripts |
 
+## State of agent files (v0.25)
+
+`scripts/agentfiles.mjs` samples public CLAUDE.md, AGENTS.md, Cursor rules, Copilot instructions and agent settings
+through GitHub code search (read-only) and checks them with `saktum check --agent-files`. Published totals only: no
+repository is named and no file content is kept. Run by hand: Actions, agent-files, Run workflow. Output:
+docs/agent-files/.
+
 ## Agent identity census (v0.24)
 
 Monthly (and on demand), `scripts/agentcards.mjs` reads the public A2A agent cards listed in `data/agent-cards.txt`

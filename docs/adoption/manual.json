@@ -28,6 +28,10 @@
       "text": "v0.25 released: wrapped (a shareable year in review), Codex history, an agent files check in the CLI and the browser, AIUC-1 evidence, rules office hours."
     },
     {
+      "date": "2026-12-14",
+      "text": "v0.26 released: per-tool limits and a one-command pause; Codex and Gemini CLI in the assessment; the installed command now starts on every system (0.24.0 and 0.25.0 did not)."
+    },
+    {
       "date": "2026-12-17",
       "text": "Next: the first public launch."
     }

@@ -1,5 +1,6 @@
 # The Saktum trust ledger bot: an issue titled "Attest: <server>" whose body holds a signed Saktum attestation (made with
-# `saktum attest --publish`) is verified and appended to docs/ledger/ledger.jsonl, an append-only, hash-chained log.
+# `saktum attest --publish`), or "Statement: ..." with a signed trust-network statement (v0.27: reproductions, findings,
+# panels, invitations, programmes, reviews), is verified and appended to docs/ledger/ledger.jsonl, an append-only, hash-chained log.
 # This job writes to the repository, so it never runs anyone's code: the issue body is data, read through an environment
 # variable and parsed as JSON by Saktum's own verifier. Appends are serialised so the chain cannot fork.
 name: ledger
@@ -14,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   append:
-    if: startsWith(github.event.issue.title, 'Attest:')
+    if: startsWith(github.event.issue.title, 'Attest:') || startsWith(github.event.issue.title, 'Statement:')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,14 +26,14 @@ jobs:
         id: append
         env: { BODY: "${{ github.event.issue.body }}", ISSUE: "${{ github.event.issue.number }}" }
         run: |
-          printf '%s' "$BODY" | head -c 40000 > /tmp/body.md
-          if npx -y saktum@0.26.0 ledger append /tmp/body.md --ledger docs/ledger/ledger.jsonl --issue "$ISSUE" > /tmp/out.txt 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          printf '%s' "$BODY" | head -c 70000 > /tmp/body.md
+          if npx -y saktum@0.27.0 ledger append /tmp/body.md --ledger docs/ledger/ledger.jsonl --issue "$ISSUE" > /tmp/out.txt 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
           cat /tmp/out.txt
       - name: Commit the new entry
         if: steps.append.outputs.ok == 'true'
         run: |
-          npx -y saktum@0.26.0 ledger verify docs/ledger/ledger.jsonl
-          npx -y saktum@0.26.0 ledger pages docs/ledger/ledger.jsonl --out docs/passports
+          npx -y saktum@0.27.0 ledger verify docs/ledger/ledger.jsonl
+          npx -y saktum@0.27.0 ledger pages docs/ledger/ledger.jsonl --out docs/passports
           git config user.name "saktum-ledger-bot"
           git config user.email "saktum-ledger-bot@users.noreply.github.com"
           git add docs/ledger/ledger.jsonl docs/passports
@@ -47,6 +48,6 @@ jobs:
             gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md
             gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
           else
-            { echo "Not recorded:"; echo; echo '```'; tail -c 2000 /tmp/out.txt 2>/dev/null; echo '```'; echo; echo "Make the attestation with \`npx saktum attest saktum-report.json --publish\` and use the link it prints."; } > reply.md
+            { echo "Not recorded:"; echo; echo '```'; tail -c 2000 /tmp/out.txt 2>/dev/null; echo '```'; echo; echo "Make the attestation with \`npx saktum attest saktum-report.json --publish\`, or paste one signed statement made by \`npx saktum\` 0.27 or later."; } > reply.md
             gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md
           fi

@@ -1,0 +1,14 @@
+name: Submit a trust-network statement
+description: Record a signed reproduction, finding commit or reveal, owner response, panel vote or decision, invitation, sponsored programme or review in the public ledger.
+title: "Statement: "
+labels: [statement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste one signed file made by `npx saktum` (v0.27 or later): `reproduce`, `finding commit`, `finding reveal`, `finding respond`, `panel open`, `panel vote`, `panel decide`, `invite create`, `programme create` or `review create`.
+        The bot checks the signature and the rules for that kind of statement, then appends it to the append-only ledger. Nothing you paste is run.
+        **Never paste a private finding file** (`saktum-finding.json`): commit it first; reveal it only when it is due or the owner agrees.
+  - type: textarea
+    attributes: { label: Statement, render: json }
+    validations: { required: true }

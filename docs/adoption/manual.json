@@ -1,13 +1,15 @@
 {
   "baselineDate": "2026-12-08",
-  "gateDate": "2027-01-31",
+  "gateDate": "2027-03-06",
   "goals": {
     "stars": 300,
     "publicRulesFiles": 20,
     "reposWithRulesTopic": 10,
     "officeHours": 25,
     "partnerCalls": 10,
-    "pilots": 3
+    "pilots": 3,
+    "independentReproductions": 10,
+    "reproducers": 5
   },
   "counts": {
     "officeHours": 0,
@@ -34,6 +36,11 @@
     {
       "date": "2026-12-17",
       "text": "Next: the first public launch."
+    },
+    {
+      "date": "2026-12-21",
+      "note": "Rebaseline 23.0: the gate moves to 6 Mar 2027 (investor-ready). New headline numbers: independent reproductions and the people making them (v0.27). Add your own signing keys to founderKeys so they are excluded."
     }
-  ]
+  ],
+  "founderKeys": []
 }

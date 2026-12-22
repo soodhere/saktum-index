@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - name: Install Saktum
-        run: npm install -g saktum@0.26.0 && echo "SAKTUM=$(npm root -g)/saktum/saktum.mjs" >> "$GITHUB_ENV"
+        run: npm install -g saktum@0.27.0 && echo "SAKTUM=$(npm root -g)/saktum/saktum.mjs" >> "$GITHUB_ENV"
       - name: Check public agent files (read only, totals only)
         env: { GITHUB_TOKEN: "${{ github.token }}", LIMIT: "${{ inputs.limit }}" }
         run: node scripts/agentfiles.mjs --limit "$LIMIT"

@@ -24,6 +24,11 @@ const row = {
   stars: repo?.stargazers_count ?? null, forks: repo?.forks_count ?? null,
   reposWithRulesTopic: topic?.total_count ?? null, publicRulesFiles: rulesFiles ? rulesFiles.items.filter((i) => i.repository.full_name !== REPO).length : null,
   exposureContributions: lines("docs/exposure/contributions.jsonl"), ledgerEntries: lines("docs/ledger/ledger.jsonl"),
+  // v0.27: the trust network's first numbers, from the public ledger. Keys listed in manual.json "founderKeys" do not count.
+  ...(() => { const own = new Set((() => { try { return JSON.parse(readFileSync("docs/adoption/manual.json", "utf8")).founderKeys ?? []; } catch { return []; } })());
+    const st = (() => { try { return readFileSync("docs/ledger/ledger.jsonl", "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((e) => e.statement).filter(Boolean); } catch { return []; } })();
+    const reps = st.filter((s) => s.type === "reproduction" && s.verdict === "reproduced" && !own.has(s.mine?.signer));
+    return { independentReproductions: reps.length, reproducers: new Set(reps.map((s) => s.mine?.signer)).size, findingsReported: st.filter((s) => s.type === "finding-commit" && !own.has(s.tester)).length }; })(),
   reportedVerifiedCalls: (() => { try { return JSON.parse(readFileSync("docs/calls/summary.json", "utf8")).verifiedCalls ?? 0; } catch { return 0; } })()
 };
 const history = existsSync(HIST) ? readFileSync(HIST, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
@@ -40,6 +45,10 @@ const base = history.find((h) => h.date >= (baseline ?? "")) ?? history[0] ?? {}
 const val = (k) => (k in (MANUAL.counts ?? {}) ? MANUAL.counts[k] : latest[k]);
 // People first: signals a person had to choose to send. Machine-heavy numbers next. Loops that need users last.
 const GROUPS = [
+  ["The trust network", "People other than us checking tools, from the public ledger", [
+    ["independentReproductions", "Independent reproductions", "Someone reran a tool's checks and signed what they saw: <code>npx saktum reproduce</code>"],
+    ["reproducers", "People reproducing", "Distinct keys; the founder's keys are excluded"],
+    ["findingsReported", "Findings reported by testers", "Commitments only; details are published after 90 days"]]],
   ["People", "Signals a person chose to send", [
     ["stars", "GitHub stars", ""],
     ["publicRulesFiles", "Public repositories with .saktum/agents.yml", "From GitHub code search; private repositories are not visible"],

@@ -1,12 +1,15 @@
 {
-  "date": "2026-12-21",
-  "npmWeek": 867,
-  "npmMonth": 8153,
+  "date": "2026-12-22",
+  "npmWeek": 853,
+  "npmMonth": 8193,
   "stars": 2,
   "forks": 0,
   "reposWithRulesTopic": 0,
   "publicRulesFiles": null,
   "exposureContributions": 0,
   "ledgerEntries": 0,
+  "independentReproductions": 0,
+  "reproducers": 0,
+  "findingsReported": 0,
   "reportedVerifiedCalls": 0
 }
